@@ -104,6 +104,7 @@ namespace MonoGames_Practice_Classes.Scripts
                     //resetPlayingLevel(graphics);
                     if (player.GetLives() <= 0)
                     {
+                        resetPlayingLevel(graphics);
                         player.ResetLives();
                         level.ResetLevels();
                         return E_Gamestates.GameOver;
@@ -124,6 +125,7 @@ namespace MonoGames_Practice_Classes.Scripts
                 //resetPlayingLevel(graphics);
                 if (player.GetLives() <= 0)
                 {
+                    resetPlayingLevel(graphics);
                     player.ResetLives();
                     level.ResetLevels();
                     return E_Gamestates.GameOver;
@@ -136,7 +138,6 @@ namespace MonoGames_Practice_Classes.Scripts
 
             if (player.isDead) //checks to see if the player has died
             { 
-                player.LoseLife();
                 resetPlayingLevel(graphics);
                 if (player.GetLives() <= 0)
                 {
@@ -186,7 +187,7 @@ namespace MonoGames_Practice_Classes.Scripts
             {
                 if (level.basicEnemyCount > (enemies.Count))
                 {
-                    enemies.Add(new Enemy(level.basicEnemySpawns[i], level, new Rectangle(0, 0, 52, 72)));
+                    enemies.Add(new Enemy(level.basicEnemySpawns[i], level, new Rectangle(0, 0, 52, 72), gameAudio));
 
                 }
                 enemies[i].NewSpawnPoint(level.basicEnemySpawns[i]);
@@ -244,7 +245,7 @@ namespace MonoGames_Practice_Classes.Scripts
         {
             if (Keyboard.GetState().IsKeyDown(Keys.D))
             {
-                player.Right(1, 0.25f);
+                player.Right(2, 0.35f);
 
                 if (player.GetCanScroll())
                 {
@@ -271,7 +272,7 @@ namespace MonoGames_Practice_Classes.Scripts
 
             if (Keyboard.GetState().IsKeyDown(Keys.A))
             {
-                player.Left(1, 0.25f);
+                player.Left(2, 0.35f);
 
                 if (player.GetCanScroll())
                 {

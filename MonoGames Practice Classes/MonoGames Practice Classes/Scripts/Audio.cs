@@ -31,12 +31,21 @@ namespace MonoGames_Practice_Classes.Scripts
 
             Songs = new List<Song>();
             //loads song into local variable 
-            Song gamesound = cm.Load<Song>("Farm Frolics");
-            Songs.Add(gamesound);
-            gamesound = cm.Load<Song>("Mission Plausible");
-            Songs.Add(gamesound);
-            gamesound = cm.Load<Song>("Sad Descent");
-            Songs.Add(gamesound);
+            //Song gamesound = cm.Load<Song>("Farm Frolics");
+            //Songs.Add(gamesound);
+            //gamesound = cm.Load<Song>("Mission Plausible");
+            //Songs.Add(gamesound);
+            //gamesound = cm.Load<Song>("Sad Descent");
+            //Songs.Add(gamesound);
+
+            List<Song> gameSongs = new List<Song>();
+            gameSongs.Add(cm.Load<Song>("Farm Frolics"));
+            gameSongs.Add(cm.Load<Song>("Mission Plausible"));
+            gameSongs.Add(cm.Load<Song>("Sad Descent"));
+            for (int songNum = 0; songNum < gameSongs.Count; songNum++)
+            {
+                Songs.Add(gameSongs[songNum]);
+            }
         }
 
         public void PlaySFX(float volume, int soundEffect)

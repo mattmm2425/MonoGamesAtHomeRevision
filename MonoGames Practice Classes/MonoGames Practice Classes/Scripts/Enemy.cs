@@ -9,7 +9,7 @@ namespace MonoGames_Practice_Classes.Scripts
     internal class Enemy : Creature
     {
 
-        public Enemy(Vector2 startPos, Level paramCurrentLevel, Rectangle rect) : base(startPos, paramCurrentLevel, rect)   //constructore for the play class to create an instance of the enemy once playing has begun.
+        public Enemy(Vector2 startPos, Level paramCurrentLevel, Rectangle rect, Audio GA) : base(startPos, paramCurrentLevel, rect, GA)   //constructore for the play class to create an instance of the enemy once playing has begun.
         {
             Speed = 1.0f;
             FallSpeed = 1.0f;
@@ -22,14 +22,14 @@ namespace MonoGames_Practice_Classes.Scripts
             {
                 e_currentAnimation = Animations.Walk;
                 isFacingRight = true;
-                Right();
+                Right(1, 0.20f);
             }
             
             if (player.GetCurrentPosition().X < currentPosition.X) //if the player is to the left of the enemy, move left
             {
                 e_currentAnimation = Animations.Walk;
                 isFacingRight = false;
-                Left();
+                Left(1, 0.20f);
             }
             // four seperate if statements to allow this enemy to chase the player character to in both the x and y direction
             if (player.GetCurrentPosition().Y > currentPosition.Y) //if the player is below the enemy, move down

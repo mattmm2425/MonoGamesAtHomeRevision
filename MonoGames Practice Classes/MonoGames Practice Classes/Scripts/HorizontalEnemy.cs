@@ -9,7 +9,7 @@ namespace MonoGames_Practice_Classes.Scripts
     internal class HorizontalEnemy : Enemy
     {
 
-        public HorizontalEnemy(Vector2 startPos, Level paramCurrentLevel, Rectangle rect) : base(startPos, paramCurrentLevel, rect)
+        public HorizontalEnemy(Vector2 startPos, Level paramCurrentLevel, Rectangle rect, Audio GA) : base(startPos, paramCurrentLevel, rect, GA)
         {
             FallSpeed = 10f;
             Down(FallSpeed);
@@ -36,15 +36,15 @@ namespace MonoGames_Practice_Classes.Scripts
         {
             if (isFacingRight)
             {
-                Right();
+                Right(1, 0.15f);
             }
             else
             {
-                Left();
+                Left(1, 0.15f);
             }
         }
 
-        public override void Right() //moves character right by 1 unit on the X axis
+        public override void Right(int AudioIndex, float volume) //moves character right by 1 unit on the X axis
         {
             if(!currentLevel.IsWallOrPlatform((int)currentPosition.X + spriteDimensions.Width - 1, (int)currentPosition.Y + spriteDimensions.Height, "Both"))
             {
@@ -53,11 +53,15 @@ namespace MonoGames_Practice_Classes.Scripts
             else
             {
                 currentPosition.X += Speed;
+                if (!isJumping)
+                {
+                    gameAudio.PlaySFX(volume, AudioIndex);
+                }
             }
 
         }
 
-        public override void Left() //moves character left by 1 unit on the X axis
+        public override void Left(int AudioIndex, float volume) //moves character left by 1 unit on the X axis
         {
             if(!currentLevel.IsWallOrPlatform((int)currentPosition.X, (int)currentPosition.Y + spriteDimensions.Height, "Both"))
             {
@@ -66,6 +70,10 @@ namespace MonoGames_Practice_Classes.Scripts
             else
             {
                 currentPosition.X -= Speed;
+                if (!isJumping)
+                {
+                    gameAudio.PlaySFX(volume, AudioIndex);
+                }
             }
         }
 

@@ -30,7 +30,7 @@ namespace MonoGames_Practice_Classes.Scripts
         protected float FallSpeed = 3f; //used for the down movement method
         protected int maxFrameIndex;    //used for the animation method, checks if the player has reached the max frame index, made it a variable because different animations will have different amount of frames in them.
 
-        private Audio gameAudio;
+        protected Audio gameAudio;
         public enum Animations  //enum to store different animation states, used for the draw method
         {
             Idle = 0,
@@ -121,6 +121,7 @@ namespace MonoGames_Practice_Classes.Scripts
             {
                 if (isJumping)
                     isJumping = false;
+                JumpOrFall();
             }
         }
 
@@ -157,6 +158,7 @@ namespace MonoGames_Practice_Classes.Scripts
                 currentLevel.IsWallOrPlatform((int)currentPosition.X + (spriteDimensions.Width - 1), (int)currentPosition.Y + (spriteDimensions.Height - 1), "DeathBarrier" ))
             { 
                 isDead = true;
+                gameAudio.PlaySFX(0.25f, 0);
             }
 
             /*
@@ -167,12 +169,13 @@ namespace MonoGames_Practice_Classes.Scripts
             }*/
         }
 
-        public virtual void Left() //moves character left by 1 unit on the X axis
+        public virtual void Left(int AudioIndex, float volume) //moves character left by 1 unit on the X axis
         {
             if (currentLevel.IsWallOrPlatform((int)currentPosition.X, (int)currentPosition.Y, "DeathBarrier") &&
                 currentLevel.IsWallOrPlatform((int)currentPosition.X, (int)currentPosition.Y + spriteDimensions.Height - 1, "DeathBarrier"))
             { 
                 isDead = true;
+                gameAudio.PlaySFX(0.25f, 0);
             }
 
 
@@ -181,14 +184,21 @@ namespace MonoGames_Practice_Classes.Scripts
             {
                 currentPosition.X -= Speed; //move character left by using speed
                 CanScroll = true;
+                if (!isJumping && currentLevel.IsWallOrPlatform((int)currentPosition.X + spriteDimensions.Width / 2, (int)currentPosition.Y + spriteDimensions.Height + 5, "Both"))
+                {
+                    gameAudio.PlaySFX(volume, AudioIndex);
+                }
             }
             else if ((currentLevel.IsWallOrPlatform((int)currentPosition.X, (int)currentPosition.Y, "Platform") || currentLevel.IsWallOrPlatform((int)currentPosition.X, (int)currentPosition.Y + spriteDimensions.Height / 2, "Platform")) &&
                 !currentLevel.IsWallOrPlatform((int)currentPosition.X, (int)currentPosition.Y + spriteDimensions.Height + 20, ("Platform")))    //checks to see if the top of the player is touching a platform AND if the bottom of the player isn't touching a platform.
-                                                                                                                                                //If the player is below the platform they will be able to walk since the bottom of the player will fall either into a wall cell or an empty cell
+            {                                                                                                                                    //If the player is below the platform they will be able to walk since the bottom of the player will fall either into a wall cell or an empty cell
                                                                                                                                                 //but if the player is on the side of the platform (near the top of the platform cell) the bottom of the player will still be touching the platform cell and stop collision.
-            {
                 currentPosition.X -= Speed; //move character left by using speed
                 CanScroll = true;
+                if (!isJumping && !isFalling)
+                {
+                    gameAudio.PlaySFX(volume, AudioIndex);
+                }
             }
             else
             {
@@ -196,12 +206,13 @@ namespace MonoGames_Practice_Classes.Scripts
             }
         }
 
-        public virtual void Right() //moves character right by 1 unit on the X axis
+        public virtual void Right(int AudioIndex, float volume) //moves character right by 1 unit on the X axis
         {
             if (currentLevel.IsWallOrPlatform((int)currentPosition.X + spriteDimensions.Width - 1, (int)currentPosition.Y + spriteDimensions.Height - 1, "DeathBarrier") || 
                 currentLevel.IsWallOrPlatform((int)currentPosition.X + spriteDimensions.Width - 1, (int)currentPosition.Y, "DeathBarrier"))
             {   
                 isDead = true;
+                gameAudio.PlaySFX(0.25f, 0);
             }
 
             if (!currentLevel.IsWallOrPlatform((int)currentPosition.X + spriteDimensions.Width - 1, (int)currentPosition.Y + spriteDimensions.Height - 1, "Both") &&    //checks if the character is not colliding on the bottom right corner with a wall or platform AND
@@ -209,6 +220,10 @@ namespace MonoGames_Practice_Classes.Scripts
             {
                 currentPosition.X += Speed; //moves character to the right by using speed
                 CanScroll = true;
+                if (!isJumping && currentLevel.IsWallOrPlatform((int)currentPosition.X + spriteDimensions.Width / 2, (int)currentPosition.Y + spriteDimensions.Height + 5, "Both"))
+                {
+                    gameAudio.PlaySFX(volume, AudioIndex);
+                }
             }
             else if ((currentLevel.IsWallOrPlatform((int)currentPosition.X + spriteDimensions.Width - 1, (int)currentPosition.Y, "Platform") || currentLevel.IsWallOrPlatform((int)currentPosition.X + spriteDimensions.Width - 1, (int)currentPosition.Y + spriteDimensions.Height / 2, "Platform")) &&
                 !currentLevel.IsWallOrPlatform((int)currentPosition.X + spriteDimensions.Width - 1, (int)currentPosition.Y + spriteDimensions.Height + 20, ("Platform")))   //checks to see if the top of the player is touching a platform AND if the bottom of the player isn't touching a platform.
@@ -217,6 +232,10 @@ namespace MonoGames_Practice_Classes.Scripts
             {
                 currentPosition.X += Speed; //move character left by using speed
                 CanScroll = true;
+                if (!isJumping)
+                {
+                    gameAudio.PlaySFX(volume, AudioIndex);
+                }
             }
             else
             {
@@ -285,6 +304,7 @@ namespace MonoGames_Practice_Classes.Scripts
 
             if (OnFloor || (OnPlatform && !SameRow))
             {
+                gameAudio.PlaySFX(0.25f, 3);
                 isJumping = true;
                 currentHeight = 0;
             }

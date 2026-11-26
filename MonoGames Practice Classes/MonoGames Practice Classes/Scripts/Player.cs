@@ -13,7 +13,7 @@ namespace MonoGames_Practice_Classes.Scripts
         private int score;
         private bool invincible;
 
-        public Player(Vector2 startPos, int paramLives, Level paramCurrentLevel, Rectangle rect) : base(startPos, paramCurrentLevel, rect) //constructor for the play class to use to create an instance of the player once playing has begun
+        public Player(Vector2 startPos, int paramLives, Level paramCurrentLevel, Rectangle rect, Audio GA) : base(startPos, paramCurrentLevel, rect, GA) //constructor for the play class to use to create an instance of the player once playing has begun
         {
             initialLives = paramLives;
             lives = paramLives;     //using speed as an input parameter so can change speed from play script (getting comfortable with overriding and adding input parameters into constructors)
@@ -83,17 +83,17 @@ namespace MonoGames_Practice_Classes.Scripts
             base.Down(speed);
         }
 
-        public override void Left()  //overriding left movement function and changing the speed of the player
+        public override void Left(int AudioIndex, float volume)  //overriding left movement function and changing the speed of the player
         {
             maxFrameIndex = 5;
-            base.Left();
+            base.Left(AudioIndex, volume);
             isFacingRight = false;
         }
 
-        public override void Right() //overriding right movement function and changing the speed of the player
+        public override void Right(int AudioIndex, float volume) //overriding right movement function and changing the speed of the player
         {
             maxFrameIndex = 5;
-            base.Right();
+            base.Right(AudioIndex, volume);
             isFacingRight = true;
         }
 

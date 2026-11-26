@@ -36,7 +36,8 @@ namespace MonoGames_Practice_Classes.Scripts
             e_scene = E_Gamestates.Menu;
             playing = new Play(gameAudio);
             gameEnd = new GameOver(gameAudio);
-            gameHUD = new HUD(gameAudio);
+            gameHUD = new HUD();
+            menu = new Menu(new Vector2(playing.GetLevelWH().X, playing.GetLevelWH().Y), gameAudio);
         }
 
         public void Update(Game1 game, GameTime time, GraphicsDevice graphicsDevice, GraphicsDeviceManager graphicsManager)
@@ -107,7 +108,7 @@ namespace MonoGames_Practice_Classes.Scripts
             //graphics.PreferredBackBufferWidth = (int)playing.GetLevelWH().X;
             //graphics.PreferredBackBufferHeight = (int)playing.GetLevelWH().Y;
             graphics.ApplyChanges();
-            menu = new Menu(new Vector2(playing.GetLevelWH().X, playing.GetLevelWH().Y));
+            //menu = new Menu(new Vector2(playing.GetLevelWH().X, playing.GetLevelWH().Y), gameAudio);
         }
 
     }
