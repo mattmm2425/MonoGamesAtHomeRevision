@@ -65,6 +65,34 @@
 /processorParam:Version=3.8.5.1
 /build:CharacterSprites.png
 
+#begin error3.ogg
+/importer:OggImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:error3.ogg
+
+#begin Farm Frolics.ogg
+/importer:OggImporter
+/processor:SongProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Farm Frolics.ogg
+
+#begin footstep_concrete_003.ogg
+/importer:OggImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:footstep_concrete_003.ogg
+
+#begin footstep08.ogg
+/importer:OggImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:footstep08.ogg
+
 #begin GameFont.spritefont
 /importer:FontDescriptionImporter
 /processor:FontDescriptionProcessor
@@ -85,6 +113,13 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:HUD_Heart.png
+
+#begin jump1.ogg
+/importer:OggImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:jump1.ogg
 
 #begin MainCharacterFox.png
 /importer:TextureImporter
@@ -111,6 +146,13 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:middle.png
+
+#begin Mission Plausible.ogg
+/importer:OggImporter
+/processor:SongProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Mission Plausible.ogg
 
 #begin OrcEnemySprites.png
 /importer:TextureImporter

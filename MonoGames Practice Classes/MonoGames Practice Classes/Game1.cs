@@ -24,7 +24,7 @@ namespace MonoGames_Practice_Classes
         protected override void Initialize()
         {
             // TODO: Add your initialization logic here
-            scene = new SceneManager();
+            scene = new SceneManager(Content);
             
             base.Initialize();
         }
@@ -34,7 +34,7 @@ namespace MonoGames_Practice_Classes
             _spriteBatch = new SpriteBatch(GraphicsDevice);
             _graphics.PreferredBackBufferHeight = 1024;
             _graphics.PreferredBackBufferWidth = 1664;
-            scene.LoadContent(Content, _graphics, GraphicsDevice);
+            scene.LoadContent(_graphics, GraphicsDevice);
 
 
             // TODO: use this.Content to load your game content here

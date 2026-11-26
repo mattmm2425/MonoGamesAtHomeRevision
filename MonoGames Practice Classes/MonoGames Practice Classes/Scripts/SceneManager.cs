@@ -25,12 +25,18 @@ namespace MonoGames_Practice_Classes.Scripts
         //private string gameText;
         private HUD gameHUD;
 
-        public SceneManager()
+        private Audio gameAudio;
+        private ContentManager cm;
+
+        public SceneManager(ContentManager contentManager)
         {
+            cm = contentManager;
+            gameAudio = new Audio(cm);
+
             e_scene = E_Gamestates.Menu;
-            playing = new Play();
-            gameEnd = new GameOver();
-            gameHUD = new HUD();
+            playing = new Play(gameAudio);
+            gameEnd = new GameOver(gameAudio);
+            gameHUD = new HUD(gameAudio);
         }
 
         public void Update(Game1 game, GameTime time, GraphicsDevice graphicsDevice, GraphicsDeviceManager graphicsManager)
@@ -94,7 +100,7 @@ namespace MonoGames_Practice_Classes.Scripts
         }
 
 
-        public void LoadContent(ContentManager cm, GraphicsDeviceManager graphics, GraphicsDevice graphicsDevice)
+        public void LoadContent(GraphicsDeviceManager graphics, GraphicsDevice graphicsDevice)
         {
             playing.LoadContent(cm, graphics, graphicsDevice);
             gameHUD.LoadContent(cm);
