@@ -206,6 +206,13 @@
 /processorParam:Version=3.8.5.1
 /build:rock-2.png
 
+#begin Sad Descent.ogg
+/importer:OggImporter
+/processor:SongProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sad Descent.ogg
+
 #begin StoneWallTexture.png
 /importer:TextureImporter
 /processor:TextureProcessor

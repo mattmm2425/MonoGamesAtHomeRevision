@@ -35,6 +35,8 @@ namespace MonoGames_Practice_Classes.Scripts
             Songs.Add(gamesound);
             gamesound = cm.Load<Song>("Mission Plausible");
             Songs.Add(gamesound);
+            gamesound = cm.Load<Song>("Sad Descent");
+            Songs.Add(gamesound);
         }
 
         public void PlaySFX(float volume, int soundEffect)

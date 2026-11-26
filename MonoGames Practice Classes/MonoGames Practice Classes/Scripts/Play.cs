@@ -2,6 +2,7 @@
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using Microsoft.Xna.Framework.Media;
 using System;
 using System.Collections.Generic;
 
@@ -27,17 +28,22 @@ namespace MonoGames_Practice_Classes.Scripts
         private Texture2D foreground;
         private Texture2D foreground2;
         private Vector2 playingPosition;
-        public Play() //constructor that calls forth the enemy and player constructors and puts in their parameters
+
+        private Audio gameAudio;
+        private bool songIsPlaying;
+        public Play(Audio GA) //constructor that calls forth the enemy and player constructors and puts in their parameters
         {
+            gameAudio = GA;
+            songIsPlaying = false;
             level = new Level();
-            player = new Player(level.GetPlayerSpawn(), 3, level, new Rectangle(0, 0, 64, 64));
+            player = new Player(level.GetPlayerSpawn(), 3, level, new Rectangle(0, 0, 64, 64), GA);
             for (int i = 0; i < level.basicEnemyCount;)
             {
-                enemies.Add(new Enemy(level.basicEnemySpawns[i], level, new Rectangle(0, 0, 52, 72)));
+                enemies.Add(new Enemy(level.basicEnemySpawns[i], level, new Rectangle(0, 0, 52, 72), GA));
                 enemies[i].NewSpawnPoint(level.basicEnemySpawns[i]);
                 i++;
             }
-            horizonEnemy = new HorizontalEnemy(new Vector2(800, 200), level, new Rectangle(0, 306, 52, 72));
+            horizonEnemy = new HorizontalEnemy(new Vector2(800, 200), level, new Rectangle(0, 306, 52, 72), GA);
             JumpIsPressed = false;
         }
 
@@ -63,6 +69,12 @@ namespace MonoGames_Practice_Classes.Scripts
         {
             LivesText = "Lives: " + player.GetLives();
 
+            if (!songIsPlaying)
+            {
+                gameAudio.PlaySong(1, true);
+                songIsPlaying = true;
+            }
+
             if (Keyboard.GetState().IsKeyDown(Keys.Escape))
             {
                 return E_Gamestates.Menu; //takes players back to the menu if they press the escape button
@@ -86,6 +98,7 @@ namespace MonoGames_Practice_Classes.Scripts
             {
                 if (enemy.CollidesWith(player) == true || player.CollidesWith(enemy) == true) //if the player gets caught and they have no lives remaining then the player gets taken to the gameover screen
                 {
+                    gameAudio.PlaySFX(0.25f, 0);
                     player.Knockback(enemy, DeltaTime);
                     //player.LoseLife();
                     //resetPlayingLevel(graphics);
@@ -105,6 +118,7 @@ namespace MonoGames_Practice_Classes.Scripts
 
             if (horizonEnemy.CollidesWith(player) == true || player.CollidesWith(horizonEnemy) == true) //if the player gets caught and they have no lives remaining then the player gets taken to the gameover screen
             {
+                gameAudio.PlaySFX(0.25f, 0);
                 player.LoseLife();
                 player.Knockback(horizonEnemy, DeltaTime);
                 //resetPlayingLevel(graphics);
@@ -155,6 +169,12 @@ namespace MonoGames_Practice_Classes.Scripts
 
         private void resetPlayingLevel(GraphicsDevice graphics)
         {
+            songIsPlaying = false;
+            if (MediaPlayer.State == MediaState.Playing)
+            { 
+                MediaPlayer.Stop();
+            }
+
             renderTarget = new RenderTarget2D(graphics, (int)level.GetLevelSize().X, (int)level.GetLevelSize().Y);
             player.NewSpawnPoint(level.GetPlayerSpawn());
             //if (level.basicEnemyCount < (enemies.Count))
@@ -224,7 +244,7 @@ namespace MonoGames_Practice_Classes.Scripts
         {
             if (Keyboard.GetState().IsKeyDown(Keys.D))
             {
-                player.Right();
+                player.Right(1, 0.25f);
 
                 if (player.GetCanScroll())
                 {
@@ -251,7 +271,7 @@ namespace MonoGames_Practice_Classes.Scripts
 
             if (Keyboard.GetState().IsKeyDown(Keys.A))
             {
-                player.Left();
+                player.Left(1, 0.25f);
 
                 if (player.GetCanScroll())
                 {

@@ -29,6 +29,8 @@ namespace MonoGames_Practice_Classes.Scripts
 
         protected float FallSpeed = 3f; //used for the down movement method
         protected int maxFrameIndex;    //used for the animation method, checks if the player has reached the max frame index, made it a variable because different animations will have different amount of frames in them.
+
+        private Audio gameAudio;
         public enum Animations  //enum to store different animation states, used for the draw method
         {
             Idle = 0,
@@ -45,7 +47,7 @@ namespace MonoGames_Practice_Classes.Scripts
 
         private bool CanScroll;
         //public constructor
-        public Creature(Vector2 startPos, Level playLevel, Rectangle ParamSpriteDimensions) //creature constructor, sets all the most important variables in player and enemy child classes
+        public Creature(Vector2 startPos, Level playLevel, Rectangle ParamSpriteDimensions, Audio GA) //creature constructor, sets all the most important variables in player and enemy child classes
         {
             startPosition = startPos;
             currentPosition = startPos;
@@ -59,6 +61,7 @@ namespace MonoGames_Practice_Classes.Scripts
             currentFrameTime = 0;
             frameTimeLimit = 0.15;
             e_currentAnimation = Animations.Idle;
+            gameAudio = GA;
         }
 
         public void LoadContent(ContentManager cm, string spriteName) //function for loading a 2d Texture asset on a character, the asset is defined by the string variable spriteName

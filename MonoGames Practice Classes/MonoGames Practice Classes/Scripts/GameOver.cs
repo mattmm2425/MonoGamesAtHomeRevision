@@ -1,6 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using Microsoft.Xna.Framework.Media;
 using System.Diagnostics;
 
 namespace MonoGames_Practice_Classes.Scripts
@@ -9,9 +10,13 @@ namespace MonoGames_Practice_Classes.Scripts
     {
         private double timeLimit;
         private double totalTime;
-        public GameOver()
+
+        private Audio gameAudio;
+        private bool songIsPlaying;
+        public GameOver(Audio GA)
         {
-            
+            gameAudio = GA;
+            songIsPlaying = false;
             totalTime = 0.0f;
             timeLimit = 3.0f;
 
@@ -19,11 +24,19 @@ namespace MonoGames_Practice_Classes.Scripts
 
         public E_Gamestates Update(double deltaTime)
         {
+            if (!songIsPlaying)
+            {
+                gameAudio.PlaySong(2, true);
+                songIsPlaying = true;
+            }
+
             totalTime += deltaTime;
 
             if (totalTime >= timeLimit)
             {
                 totalTime = 0;
+                MediaPlayer.Stop();
+                songIsPlaying = false;
                 return E_Gamestates.Menu;
                 
             }
