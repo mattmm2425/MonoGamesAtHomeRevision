@@ -1,6 +1,6 @@
-﻿using Microsoft.Xna.Framework.Content;
+﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
-using Microsoft.Xna.Framework;
 
 namespace MonoGames_Practice_Classes.Scripts
 {
@@ -13,12 +13,17 @@ namespace MonoGames_Practice_Classes.Scripts
         public Texture2D CollectibleSprite;
         public Rectangle spriteDimensions;
         public Player player;
+        private double currentFrameTime;
+        private double frameTimeLimit;
+        private int FrameIndex;
 
         public PickUp(Vector2 levelPosition, Player playerParam, Rectangle SpriteDimensions)
         { 
             Score = 0;
             Position = levelPosition;
             spriteDimensions = SpriteDimensions;
+            frameTimeLimit = 0.15;
+            FrameIndex = 0;
         }
 
         public void CollidesWith(Player player) //checks if the character collides with another creature
@@ -45,7 +50,21 @@ namespace MonoGames_Practice_Classes.Scripts
         {
             if (IsActive == true)
             {
-                spriteBatch.Draw(CollectibleSprite, Position, new Rectangle(0 , 0 , spriteDimensions.Width, spriteDimensions.Height), Color.White);
+                spriteBatch.Draw(CollectibleSprite, Position, new Rectangle(FrameIndex * spriteDimensions.Width , 0 , spriteDimensions.Width, spriteDimensions.Height), Color.White);
+            }
+        }
+
+        public void UpdateAnimation(double deltaTime) //Updates animations by using the sprite sheet to make the sprite animated.
+        {
+            currentFrameTime += deltaTime;
+            if (currentFrameTime >= frameTimeLimit)
+            {
+                FrameIndex++;
+                currentFrameTime = 0;
+                if (FrameIndex >= 5)
+                {
+                    FrameIndex = 0;
+                }
             }
         }
     }
