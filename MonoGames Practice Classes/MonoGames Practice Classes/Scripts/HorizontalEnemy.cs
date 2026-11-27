@@ -46,7 +46,8 @@ namespace MonoGames_Practice_Classes.Scripts
 
         public override void Right(int AudioIndex, float volume) //moves character right by 1 unit on the X axis
         {
-            if(!currentLevel.IsWallOrPlatform((int)currentPosition.X + spriteDimensions.Width - 1, (int)currentPosition.Y + spriteDimensions.Height, "Both"))
+            if(!currentLevel.IsWallOrPlatform((int)currentPosition.X + spriteDimensions.Width - 1, (int)currentPosition.Y + spriteDimensions.Height, "Both") ||
+                currentLevel.IsWallOrPlatform((int)currentPosition.X + spriteDimensions.Width - 1, (int)currentPosition.Y + spriteDimensions.Height/2, "Wall"))
             {
                 isFacingRight = false;
             }
@@ -63,7 +64,8 @@ namespace MonoGames_Practice_Classes.Scripts
 
         public override void Left(int AudioIndex, float volume) //moves character left by 1 unit on the X axis
         {
-            if(!currentLevel.IsWallOrPlatform((int)currentPosition.X, (int)currentPosition.Y + spriteDimensions.Height, "Both"))
+            if(!currentLevel.IsWallOrPlatform((int)currentPosition.X, (int)currentPosition.Y + spriteDimensions.Height, "Both") ||
+                currentLevel.IsWallOrPlatform((int)currentPosition.X, (int)currentPosition.Y +spriteDimensions.Height/2, "Wall"))
             {
                 isFacingRight = true;
             }

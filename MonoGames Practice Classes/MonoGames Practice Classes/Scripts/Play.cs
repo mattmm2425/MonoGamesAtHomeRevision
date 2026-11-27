@@ -11,15 +11,16 @@ namespace MonoGames_Practice_Classes.Scripts
     internal class Play
     {
         Player player; //references the player script
-        Enemy enemy; //references the enemy script
         HorizontalEnemy horizonEnemy;
 
         Level level;
         private Texture2D enemySprite;
         List<Enemy> enemies = new List<Enemy>();
-        Cherry cherryCollectible;
+        List<HorizontalEnemy> horizontalEnemies = new List<HorizontalEnemy>();
         List<Cherry> cherries = new List<Cherry>();
+        List<Gem> gems = new List<Gem>();
         private Texture2D cherrySprite;
+        private Texture2D gemSprite;
 
         private bool JumpIsPressed;
         private string LivesText;
@@ -46,12 +47,22 @@ namespace MonoGames_Practice_Classes.Scripts
                 enemies[enemyCount].NewSpawnPoint(level.basicEnemySpawns[enemyCount]);
                 enemyCount++;
             }
+            for (int horizontalEnemyCount = 0; horizontalEnemyCount < level.horizontalEnemySpawns.Count; horizontalEnemyCount++)
+            { 
+                horizontalEnemies.Add(new HorizontalEnemy(level.horizontalEnemySpawns[horizontalEnemyCount], level, new Rectangle(0, 306, 52, 72), GA));
+                horizontalEnemies[horizontalEnemyCount].NewSpawnPoint(level.horizontalEnemySpawns[horizontalEnemyCount]);
+            }
+
             for (int cherryCount = 0; cherryCount < level.cherryCollectibleSpawns.Count; cherryCount++)
             {
                 cherries.Add(new Cherry(level.cherryCollectibleSpawns[cherryCount], player, new Rectangle(0, 0, 64, 64)));
-
             }
-            horizonEnemy = new HorizontalEnemy(new Vector2(800, 200), level, new Rectangle(0, 306, 52, 72), GA);
+            for (int gemCount = 0; gemCount < level.gemCollectibleSpawns.Count; gemCount++)
+            {
+                gems.Add(new Gem(level.gemCollectibleSpawns[gemCount], player, new Rectangle(0, 0, 74, 64)));
+            }
+
+            //horizonEnemy = new HorizontalEnemy(new Vector2(800, 200), level, new Rectangle(0, 306, 52, 72), GA);
             JumpIsPressed = false;
         }
 
@@ -59,17 +70,28 @@ namespace MonoGames_Practice_Classes.Scripts
         {
             renderTarget = new RenderTarget2D(graphics, (int)level.GetLevelSize().X, (int)level.GetLevelSize().Y);
             player.LoadContent(cm, "MainCharacterFox"); //loads the sprite sheet of CharacterSprites onto the 2D texture asset
+
             foreach (Enemy enemy in enemies)
             {
                 enemy.LoadContent(cm, "OrcEnemySprites"); //loads the sprite sheet of the OrcEnemySprites onto the 2D texture asset
                 enemySprite = enemy.Sprite;
             }
-            horizonEnemy.LoadContent(cm, "OrcEnemySprites");
+            foreach (HorizontalEnemy horizontalEnemy in horizontalEnemies)
+            {
+                horizontalEnemy.LoadContent(cm, "OrcEnemySprites");
+            }
+
+            //horizonEnemy.LoadContent(cm, "OrcEnemySprites");
             level.LoadContent(cm, "StoneWallTexture", "platform-wood"); //loads the sprite sheet of the StoneWallTexture onto the 2D texture asset
             foreach (Cherry cherry in cherries)
             {
                 cherry.LoadContent(cm, "BigCherry");
                 cherrySprite = cherry.CollectibleSprite;
+            }
+            foreach (Gem gem in gems)
+            {
+                gem.LoadContent(cm, "BigGem");
+                gemSprite = gem.CollectibleSprite;
             }
             background = cm.Load<Texture2D>("BackgroundSunnyLand");
             background2 = cm.Load<Texture2D>("middle");
@@ -128,23 +150,25 @@ namespace MonoGames_Practice_Classes.Scripts
                 }
             }
             //if the player hasn't been caught or pressed escape this code will run and the player will be able to move around the level and the enemies will chase the player
-
-            if (horizonEnemy.CollidesWith(player) == true || player.CollidesWith(horizonEnemy) == true) //if the player gets caught and they have no lives remaining then the player gets taken to the gameover screen
+            foreach (HorizontalEnemy horizontalEnemy in horizontalEnemies)
             {
-                gameAudio.PlaySFX(0.25f, 0);
-                player.LoseLife();
-                player.Knockback(horizonEnemy, DeltaTime);
-                //resetPlayingLevel(graphics);
-                if (player.GetLives() <= 0)
+                if (horizontalEnemy.CollidesWith(player) == true || player.CollidesWith(horizontalEnemy) == true) //if the player gets caught and they have no lives remaining then the player gets taken to the gameover screen
                 {
-                    resetPlayingLevel(graphics);
-                    player.ResetLives();
-                    level.ResetLevels();
-                    return E_Gamestates.GameOver;
-                }
-                else
-                {
-                    return E_Gamestates.Play;
+                    gameAudio.PlaySFX(0.25f, 0);
+                    player.LoseLife();
+                    player.Knockback(horizontalEnemy, DeltaTime);
+                    //resetPlayingLevel(graphics);
+                    if (player.GetLives() <= 0)
+                    {
+                        resetPlayingLevel(graphics);
+                        player.ResetLives();
+                        level.ResetLevels();
+                        return E_Gamestates.GameOver;
+                    }
+                    else
+                    {
+                        return E_Gamestates.Play;
+                    }
                 }
             }
 
@@ -164,7 +188,13 @@ namespace MonoGames_Practice_Classes.Scripts
                 }
             }
 
-            horizonEnemy.JumpOrFall();
+            foreach (HorizontalEnemy horizontalEnemy in horizontalEnemies)
+            {
+                horizontalEnemy.JumpOrFall();
+                horizontalEnemy.Chase(player);
+                horizontalEnemy.UpdateAnimation(DeltaTime);
+            }
+            //horizonEnemy.JumpOrFall();
             player.JumpOrFall();
             PlayerMovement(DeltaTime, graphicsManager); //calls movement function
             foreach (Enemy enemy in enemies)
@@ -172,12 +202,17 @@ namespace MonoGames_Practice_Classes.Scripts
                 enemy.Chase(player);    //calls enemy chase function and inputs new instance of the player so the enemy character knows who to chases
                 enemy.UpdateAnimation(DeltaTime); //updates the animation of the enemy based on the current state
             }
-            horizonEnemy.Chase(player);
-            horizonEnemy.UpdateAnimation(DeltaTime);
+            //horizonEnemy.Chase(player);
+            //horizonEnemy.UpdateAnimation(DeltaTime);
             foreach (Cherry cherry in cherries)
             {
                 cherry.UpdateAnimation(DeltaTime);
                 cherry.CollidesWith(player);
+            }
+            foreach (Gem gem in gems)
+            { 
+                gem.UpdateAnimation(DeltaTime);
+                gem.CollidesWith(player);
             }
             //Console.WriteLine("Player Lives: " + player.GetLives());
             return E_Gamestates.Play;   //user continues in play state until conditions chase
@@ -214,7 +249,16 @@ namespace MonoGames_Practice_Classes.Scripts
                 enemy.ResetPosition();
             }
 
-            horizonEnemy.NewSpawnPoint(new Vector2(800, 200));
+            horizontalEnemies.Clear();
+            for (int horizontalCount = 0; horizontalCount < level.horizontalEnemySpawns.Count; horizontalCount++)
+            { 
+                horizontalEnemies.Add(new HorizontalEnemy(level.horizontalEnemySpawns[horizontalCount], level, new Rectangle(0, 306, 52, 72), gameAudio));
+                horizontalEnemies[horizontalCount].Sprite = enemySprite;
+                horizontalEnemies[horizontalCount].NewSpawnPoint(level.horizontalEnemySpawns[horizontalCount]);
+                horizontalEnemies[horizontalCount].ResetPosition();
+            }
+
+            //horizonEnemy.NewSpawnPoint(new Vector2(800, 200));
             player.ResetPosition();
 
             cherries.Clear();
@@ -222,6 +266,13 @@ namespace MonoGames_Practice_Classes.Scripts
             {
                 cherries.Add(new Cherry(level.cherryCollectibleSpawns[cherryCount], player, new Rectangle(0, 0, 64, 64)));
                 cherries[cherryCount].CollectibleSprite = cherrySprite;
+            }
+
+            gems.Clear();
+            for (int gemCount = 0; gemCount < level.gemCollectibleSpawns.Count; gemCount++)
+            {
+                gems.Add(new Gem(level.gemCollectibleSpawns[gemCount], player, new Rectangle(0, 0, 74, 64)));
+                gems[gemCount].CollectibleSprite = gemSprite;
             }
         }
 
@@ -354,11 +405,6 @@ namespace MonoGames_Practice_Classes.Scripts
                 }
             }
 
-            /*if (Keyboard.GetState().IsKeyDown(Keys.S))
-            {
-                player.Down(speed);
-            }*/
-
             player.UpdateAnimation(deltaTime); //updates the animation of the player based on the current state
 
         }
@@ -382,12 +428,21 @@ namespace MonoGames_Practice_Classes.Scripts
             {
                 enemy.Draw(sprite);
             }
+            foreach (HorizontalEnemy horizontalEnemy in horizontalEnemies)
+            { 
+                horizontalEnemy.Draw(sprite);
+            }
 
-            horizonEnemy.Draw(sprite);
+            //horizonEnemy.Draw(sprite);
 
             foreach (Cherry cherry in cherries)
             {
                 cherry.Draw(sprite);
+            }
+
+            foreach (Gem gem in gems)
+            { 
+                gem.Draw(sprite);
             }
 
             if (level.GetCurrentLevel() == 1)
