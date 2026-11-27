@@ -31,6 +31,7 @@ namespace MonoGames_Practice_Classes.Scripts
                     Position.Y + spriteDimensions.Height - 5 >= player.GetCurrentPosition().Y)
                 {
                     player.AddScore(Score);
+                    IsActive = false;
                 }
             }
         }

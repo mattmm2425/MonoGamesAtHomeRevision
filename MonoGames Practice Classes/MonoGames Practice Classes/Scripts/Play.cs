@@ -17,6 +17,7 @@ namespace MonoGames_Practice_Classes.Scripts
         Level level;
         private Texture2D enemySprite;
         List<Enemy> enemies = new List<Enemy>();
+        Cherry cherryCollectible;
 
         private bool JumpIsPressed;
         private string LivesText;
@@ -37,14 +38,15 @@ namespace MonoGames_Practice_Classes.Scripts
             songIsPlaying = false;
             level = new Level();
             player = new Player(level.GetPlayerSpawn(), 3, level, new Rectangle(0, 0, 64, 64), GA);
-            for (int i = 0; i < level.basicEnemyCount;)
+            for (int enemyCount = 0; enemyCount < level.basicEnemyCount;)
             {
-                enemies.Add(new Enemy(level.basicEnemySpawns[i], level, new Rectangle(0, 0, 52, 72), GA));
-                enemies[i].NewSpawnPoint(level.basicEnemySpawns[i]);
-                i++;
+                enemies.Add(new Enemy(level.basicEnemySpawns[enemyCount], level, new Rectangle(0, 0, 52, 72), GA));
+                enemies[enemyCount].NewSpawnPoint(level.basicEnemySpawns[enemyCount]);
+                enemyCount++;
             }
             horizonEnemy = new HorizontalEnemy(new Vector2(800, 200), level, new Rectangle(0, 306, 52, 72), GA);
             JumpIsPressed = false;
+            cherryCollectible = new Cherry(new Vector2(800, 800), player, new Rectangle(216, 306, 52, 72));
         }
 
         public void LoadContent(ContentManager cm, GraphicsDeviceManager graphicsManager, GraphicsDevice graphics)
@@ -58,6 +60,7 @@ namespace MonoGames_Practice_Classes.Scripts
             }
             horizonEnemy.LoadContent(cm, "OrcEnemySprites");
             level.LoadContent(cm, "StoneWallTexture", "platform-wood"); //loads the sprite sheet of the StoneWallTexture onto the 2D texture asset
+            cherryCollectible.LoadContent(cm, "OrcEnemySprites");
 
             background = cm.Load<Texture2D>("BackgroundSunnyLand");
             background2 = cm.Load<Texture2D>("middle");
@@ -151,6 +154,7 @@ namespace MonoGames_Practice_Classes.Scripts
                 }
             }
 
+            cherryCollectible.CollidesWith(player);
             horizonEnemy.JumpOrFall();
             player.JumpOrFall();
             PlayerMovement(DeltaTime, graphicsManager); //calls movement function
@@ -183,15 +187,15 @@ namespace MonoGames_Practice_Classes.Scripts
             //enemies.Remove(this.enemy);
             //}
             enemies.Clear();
-            for (int i = 0; i < level.basicEnemyCount;)
+            for (int enemyCount = 0; enemyCount < level.basicEnemyCount;)
             {
                 if (level.basicEnemyCount > (enemies.Count))
                 {
-                    enemies.Add(new Enemy(level.basicEnemySpawns[i], level, new Rectangle(0, 0, 52, 72), gameAudio));
+                    enemies.Add(new Enemy(level.basicEnemySpawns[enemyCount], level, new Rectangle(0, 0, 52, 72), gameAudio));
 
                 }
-                enemies[i].NewSpawnPoint(level.basicEnemySpawns[i]);
-                i++;
+                enemies[enemyCount].NewSpawnPoint(level.basicEnemySpawns[enemyCount]);
+                enemyCount++;
             }
             foreach (Enemy enemy in enemies)
             {
@@ -360,6 +364,8 @@ namespace MonoGames_Practice_Classes.Scripts
                 enemy.Draw(sprite);
             }
             horizonEnemy.Draw(sprite);
+            cherryCollectible.Draw(sprite);
+
             if (level.GetCurrentLevel() == 1)
             {
                 for (int Front1 = 0; Front1 < 6; Front1++)
