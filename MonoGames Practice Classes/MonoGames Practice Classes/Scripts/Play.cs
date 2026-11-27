@@ -18,6 +18,8 @@ namespace MonoGames_Practice_Classes.Scripts
         private Texture2D enemySprite;
         List<Enemy> enemies = new List<Enemy>();
         Cherry cherryCollectible;
+        List<Cherry> cherries = new List<Cherry>();
+        private Texture2D cherrySprite;
 
         private bool JumpIsPressed;
         private string LivesText;
@@ -44,9 +46,13 @@ namespace MonoGames_Practice_Classes.Scripts
                 enemies[enemyCount].NewSpawnPoint(level.basicEnemySpawns[enemyCount]);
                 enemyCount++;
             }
+            for (int cherryCount = 0; cherryCount < level.cherryCollectibleSpawns.Count; cherryCount++)
+            {
+                cherries.Add(new Cherry(level.cherryCollectibleSpawns[cherryCount], player, new Rectangle(0, 0, 64, 64)));
+
+            }
             horizonEnemy = new HorizontalEnemy(new Vector2(800, 200), level, new Rectangle(0, 306, 52, 72), GA);
             JumpIsPressed = false;
-            cherryCollectible = new Cherry(new Vector2(800, 800), player, new Rectangle(216, 306, 52, 72));
         }
 
         public void LoadContent(ContentManager cm, GraphicsDeviceManager graphicsManager, GraphicsDevice graphics)
@@ -60,8 +66,11 @@ namespace MonoGames_Practice_Classes.Scripts
             }
             horizonEnemy.LoadContent(cm, "OrcEnemySprites");
             level.LoadContent(cm, "StoneWallTexture", "platform-wood"); //loads the sprite sheet of the StoneWallTexture onto the 2D texture asset
-            cherryCollectible.LoadContent(cm, "OrcEnemySprites");
-
+            foreach (Cherry cherry in cherries)
+            {
+                cherry.LoadContent(cm, "BigCherry");
+                cherrySprite = cherry.CollectibleSprite;
+            }
             background = cm.Load<Texture2D>("BackgroundSunnyLand");
             background2 = cm.Load<Texture2D>("middle");
             foreground = cm.Load<Texture2D>("Tree");
@@ -142,6 +151,7 @@ namespace MonoGames_Practice_Classes.Scripts
             if (player.isDead) //checks to see if the player has died
             { 
                 resetPlayingLevel(graphics);
+                player.LoseLife();
                 if (player.GetLives() <= 0)
                 {
                     player.ResetLives();
@@ -154,7 +164,6 @@ namespace MonoGames_Practice_Classes.Scripts
                 }
             }
 
-            cherryCollectible.CollidesWith(player);
             horizonEnemy.JumpOrFall();
             player.JumpOrFall();
             PlayerMovement(DeltaTime, graphicsManager); //calls movement function
@@ -165,6 +174,11 @@ namespace MonoGames_Practice_Classes.Scripts
             }
             horizonEnemy.Chase(player);
             horizonEnemy.UpdateAnimation(DeltaTime);
+            foreach (Cherry cherry in cherries)
+            {
+                cherry.UpdateAnimation(DeltaTime);
+                cherry.CollidesWith(player);
+            }
             //Console.WriteLine("Player Lives: " + player.GetLives());
             return E_Gamestates.Play;   //user continues in play state until conditions chase
 
@@ -182,10 +196,7 @@ namespace MonoGames_Practice_Classes.Scripts
 
             renderTarget = new RenderTarget2D(graphics, (int)level.GetLevelSize().X, (int)level.GetLevelSize().Y);
             player.NewSpawnPoint(level.GetPlayerSpawn());
-            //if (level.basicEnemyCount < (enemies.Count))
-            //{
-            //enemies.Remove(this.enemy);
-            //}
+
             enemies.Clear();
             for (int enemyCount = 0; enemyCount < level.basicEnemyCount;)
             {
@@ -202,8 +213,16 @@ namespace MonoGames_Practice_Classes.Scripts
                 enemy.Sprite = enemySprite;
                 enemy.ResetPosition();
             }
+
             horizonEnemy.NewSpawnPoint(new Vector2(800, 200));
             player.ResetPosition();
+
+            cherries.Clear();
+            for (int cherryCount = 0; cherryCount < level.cherryCollectibleSpawns.Count; cherryCount++)
+            {
+                cherries.Add(new Cherry(level.cherryCollectibleSpawns[cherryCount], player, new Rectangle(0, 0, 64, 64)));
+                cherries[cherryCount].CollectibleSprite = cherrySprite;
+            }
         }
 
 
@@ -363,8 +382,13 @@ namespace MonoGames_Practice_Classes.Scripts
             {
                 enemy.Draw(sprite);
             }
+
             horizonEnemy.Draw(sprite);
-            cherryCollectible.Draw(sprite);
+
+            foreach (Cherry cherry in cherries)
+            {
+                cherry.Draw(sprite);
+            }
 
             if (level.GetCurrentLevel() == 1)
             {

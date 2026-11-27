@@ -18,6 +18,7 @@ namespace MonoGames_Practice_Classes.Scripts
         private Texture2D platformTexture;
         public int basicEnemyCount = 0;
         public List<Vector2> basicEnemySpawns = new List<Vector2>();
+        public List<Vector2> cherryCollectibleSpawns = new List<Vector2>();
         public Level()
         {
             currentLevel = 1;
@@ -57,6 +58,7 @@ namespace MonoGames_Practice_Classes.Scripts
             currentLevel ++;
             basicEnemyCount = 0;
             basicEnemySpawns.Clear();
+            cherryCollectibleSpawns.Clear();
             BuildNewLevel();
         }
 
@@ -83,6 +85,12 @@ namespace MonoGames_Practice_Classes.Scripts
                         basicEnemyCount++;
                         basicEnemySpawns.Add(BasicEnemyPosition(column, row));
                     }
+
+                    if (levelContent[column][row] == 'c')
+                    {
+                        cherryCollectibleSpawns.Add(CherryCollectiblePosition(column, row));
+                    }
+
                 }
             }
         }
@@ -186,6 +194,11 @@ namespace MonoGames_Practice_Classes.Scripts
         {
             return new Vector2(X * textureWH.X, Y * textureWH.Y);
            
+        }
+
+        private Vector2 CherryCollectiblePosition(int Y, int X)
+        {
+            return new Vector2(X * textureWH.X + 40, Y * textureWH.Y + 40);
         }
     }
 }

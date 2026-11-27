@@ -211,6 +211,7 @@ namespace MonoGames_Practice_Classes.Scripts
             if (currentLevel.IsWallOrPlatform((int)currentPosition.X + spriteDimensions.Width - 1, (int)currentPosition.Y + spriteDimensions.Height - 1, "DeathBarrier") || 
                 currentLevel.IsWallOrPlatform((int)currentPosition.X + spriteDimensions.Width - 1, (int)currentPosition.Y, "DeathBarrier"))
             {   
+                
                 isDead = true;
                 gameAudio.PlaySFX(0.25f, 0);
             }

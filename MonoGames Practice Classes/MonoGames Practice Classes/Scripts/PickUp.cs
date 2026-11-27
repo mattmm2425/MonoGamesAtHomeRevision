@@ -67,5 +67,10 @@ namespace MonoGames_Practice_Classes.Scripts
                 }
             }
         }
+
+        public void NewSpawnPoint(Vector2 spawnpoint)
+        { 
+        
+        }
     }
 }
