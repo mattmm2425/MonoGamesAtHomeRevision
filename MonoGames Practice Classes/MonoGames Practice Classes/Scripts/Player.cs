@@ -135,7 +135,7 @@ namespace MonoGames_Practice_Classes.Scripts
 
         public void Knockback(Creature creature, double DeltaTime)
         { 
-            double maxTime =0.1;
+            double maxTime = 0.1;
             Vector2 knockBackDirection = currentPosition - creature.GetCurrentPosition();
             for (double currentTime = 0; currentTime <= maxTime; currentTime += DeltaTime)
             {

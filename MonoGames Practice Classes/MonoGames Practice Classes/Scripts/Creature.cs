@@ -338,7 +338,7 @@ namespace MonoGames_Practice_Classes.Scripts
             }
         }
 
-        public void UpdateAnimation(Double deltaTime) //Updates animations by using the sprite sheet to make the sprite animated.
+        public virtual void UpdateAnimation(Double deltaTime) //Updates animations by using the sprite sheet to make the sprite animated.
         {
             currentFrameTime += deltaTime;
             if (currentFrameTime >= frameTimeLimit)

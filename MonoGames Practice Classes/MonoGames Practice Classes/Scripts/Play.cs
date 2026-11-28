@@ -12,6 +12,7 @@ namespace MonoGames_Practice_Classes.Scripts
     {
         Player player; //references the player script
         HorizontalEnemy horizonEnemy;
+        ChargingEnemy chargingEnemy;
 
         Level level;
         private Texture2D enemySprite;
@@ -62,6 +63,7 @@ namespace MonoGames_Practice_Classes.Scripts
                 gems.Add(new Gem(level.gemCollectibleSpawns[gemCount], player, new Rectangle(0, 0, 74, 64)));
             }
 
+            chargingEnemy = new ChargingEnemy(new Vector2(1000, 960), level, new Rectangle(0, 0, 52, 72), GA);
             //horizonEnemy = new HorizontalEnemy(new Vector2(800, 200), level, new Rectangle(0, 306, 52, 72), GA);
             JumpIsPressed = false;
         }
@@ -81,6 +83,7 @@ namespace MonoGames_Practice_Classes.Scripts
                 horizontalEnemy.LoadContent(cm, "OrcEnemySprites");
             }
 
+            chargingEnemy.LoadContent(cm, "OrcEnemySprites");
             //horizonEnemy.LoadContent(cm, "OrcEnemySprites");
             level.LoadContent(cm, "StoneWallTexture", "platform-wood"); //loads the sprite sheet of the StoneWallTexture onto the 2D texture asset
             foreach (Cherry cherry in cherries)
@@ -187,6 +190,11 @@ namespace MonoGames_Practice_Classes.Scripts
                     return E_Gamestates.Play;
                 }
             }
+
+            //Console.WriteLine(chargingEnemy.chargingTime.ToString());
+            chargingEnemy.OnSameRow(player);
+            chargingEnemy.Charge(player, DeltaTime);
+            chargingEnemy.Run();
 
             foreach (HorizontalEnemy horizontalEnemy in horizontalEnemies)
             {
@@ -432,6 +440,7 @@ namespace MonoGames_Practice_Classes.Scripts
             { 
                 horizontalEnemy.Draw(sprite);
             }
+            chargingEnemy.Draw(sprite);
 
             //horizonEnemy.Draw(sprite);
 
