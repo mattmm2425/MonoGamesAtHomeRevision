@@ -131,12 +131,17 @@ namespace MonoGames_Practice_Classes.Scripts
                 return E_Gamestates.Play;
             }
 
+            if (player.CanKnockback == true)
+            {
+                player.KnockbackEvent(DeltaTime);
+            }
+
             foreach (Enemy enemy in enemies)
             {
-                if (enemy.CollidesWith(player) == true || player.CollidesWith(enemy) == true) //if the player gets caught and they have no lives remaining then the player gets taken to the gameover screen
+                if (enemy.CollidesWith(player) == true || player.CollidesWith(enemy) == true && player.invincible == false) //if the player gets caught and they have no lives remaining then the player gets taken to the gameover screen
                 {
                     gameAudio.PlaySFX(0.25f, 0);
-                    player.Knockback(enemy, DeltaTime);
+                    player.SetKnockback(enemy, DeltaTime);
                     //player.LoseLife();
                     //resetPlayingLevel(graphics);
                     if (player.GetLives() <= 0)
@@ -155,11 +160,11 @@ namespace MonoGames_Practice_Classes.Scripts
             //if the player hasn't been caught or pressed escape this code will run and the player will be able to move around the level and the enemies will chase the player
             foreach (HorizontalEnemy horizontalEnemy in horizontalEnemies)
             {
-                if (horizontalEnemy.CollidesWith(player) == true || player.CollidesWith(horizontalEnemy) == true) //if the player gets caught and they have no lives remaining then the player gets taken to the gameover screen
+                if (horizontalEnemy.CollidesWith(player) == true || player.CollidesWith(horizontalEnemy) == true && player.invincible == false) //if the player gets caught and they have no lives remaining then the player gets taken to the gameover screen
                 {
-                    gameAudio.PlaySFX(0.25f, 0);
                     player.LoseLife();
-                    player.Knockback(horizontalEnemy, DeltaTime);
+                    gameAudio.PlaySFX(0.25f, 0);
+                    player.SetKnockback(horizontalEnemy, DeltaTime);
                     //resetPlayingLevel(graphics);
                     if (player.GetLives() <= 0)
                     {

@@ -70,8 +70,8 @@ namespace MonoGames_Practice_Classes.Scripts
         public void Charge(Player player, double deltaTime)
         {
             chargingTime = chargingTime + deltaTime;
-            Console.WriteLine("CHARGING");
-            Console.WriteLine(CanCharge);
+            //Console.WriteLine("CHARGING");
+            //Console.WriteLine(CanCharge);
             chargingTime = chargingTime + deltaTime;
             if (chargingTime >= maxChargingTime && CanCharge == true)
             {

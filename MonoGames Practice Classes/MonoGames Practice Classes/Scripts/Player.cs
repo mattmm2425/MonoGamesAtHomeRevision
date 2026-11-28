@@ -11,7 +11,10 @@ namespace MonoGames_Practice_Classes.Scripts
         private int lives;
         private int initialLives;
         private int score;
-        private bool invincible;
+        public bool invincible;
+        public bool CanKnockback;
+        private double KnockbackTime;
+        private Vector2 KnockbackDirection;
 
         public Player(Vector2 startPos, int paramLives, Level paramCurrentLevel, Rectangle rect, Audio GA) : base(startPos, paramCurrentLevel, rect, GA) //constructor for the play class to use to create an instance of the player once playing has begun
         {
@@ -20,6 +23,8 @@ namespace MonoGames_Practice_Classes.Scripts
             score = 0;
             e_currentAnimation = Animations.Idle;
             invincible = false;
+            CanKnockback = false;
+            KnockbackTime = 0;
         }
 
         public override void Draw(SpriteBatch spriteBatch)
@@ -133,18 +138,36 @@ namespace MonoGames_Practice_Classes.Scripts
         }
 
 
-        public void Knockback(Creature creature, double DeltaTime)
+        public void SetKnockback(Creature creature, double DeltaTime)
         { 
-            double maxTime = 0.1;
-            Vector2 knockBackDirection = currentPosition - creature.GetCurrentPosition();
-            for (double currentTime = 0; currentTime <= maxTime; currentTime += DeltaTime)
+            //double maxTime = 0.1;
+            KnockbackDirection = currentPosition - creature.GetCurrentPosition();
+            CanKnockback = true;
+            /*for (double currentTime = 0; currentTime <= maxTime; currentTime += DeltaTime)
             {
                 Console.WriteLine("current time is " + currentTime + "max Time is" + maxTime + "delta time is " + DeltaTime);
-                currentPosition += knockBackDirection/2;
+                currentPosition += KnockbackDirection/2;
                 currentPosition.Y -= 10;
             }
-            invincible = false;
+            invincible = false;*/
             //LoseLife();
+        }
+
+        public void KnockbackEvent(double DeltaTime)
+        {
+            double maxTime = 0.3;
+            KnockbackTime += DeltaTime;
+            if (KnockbackTime < maxTime)
+            {
+                currentPosition.Y -= 8;
+                currentPosition += KnockbackDirection / 5;
+            }
+            else if (KnockbackTime > maxTime)
+            {
+                CanKnockback = false;
+                KnockbackTime = 0;
+                invincible = false;
+            }
         }
     }
 }
