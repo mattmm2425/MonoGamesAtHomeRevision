@@ -31,6 +31,7 @@ namespace MonoGames_Practice_Classes.Scripts
         protected int maxFrameIndex;    //used for the animation method, checks if the player has reached the max frame index, made it a variable because different animations will have different amount of frames in them.
 
         protected Audio gameAudio;
+        private bool ReadyForNextLevel;
         public enum Animations  //enum to store different animation states, used for the draw method
         {
             Idle = 0,
@@ -62,6 +63,7 @@ namespace MonoGames_Practice_Classes.Scripts
             frameTimeLimit = 0.15;
             e_currentAnimation = Animations.Idle;
             gameAudio = GA;
+            ReadyForNextLevel = false;
         }
 
         public void LoadContent(ContentManager cm, string spriteName) //function for loading a 2d Texture asset on a character, the asset is defined by the string variable spriteName
@@ -171,11 +173,17 @@ namespace MonoGames_Practice_Classes.Scripts
 
         public virtual void Left(int AudioIndex, float volume) //moves character left by 1 unit on the X axis
         {
-            if (currentLevel.IsWallOrPlatform((int)currentPosition.X, (int)currentPosition.Y, "DeathBarrier") &&
-                currentLevel.IsWallOrPlatform((int)currentPosition.X, (int)currentPosition.Y + spriteDimensions.Height - 1, "DeathBarrier"))
+            if (currentLevel.IsWallOrPlatform((int)currentPosition.X, (int)currentPosition.Y, "WinBarrier") &&
+                currentLevel.IsWallOrPlatform((int)currentPosition.X, (int)currentPosition.Y + spriteDimensions.Height - 1, "WinBarrier"))
             { 
                 isDead = true;
                 gameAudio.PlaySFX(0.25f, 0);
+            }
+
+            if (currentLevel.IsWallOrPlatform((int)currentPosition.X, (int)currentPosition.Y, "DeathBarrier") &&
+                currentLevel.IsWallOrPlatform((int)currentPosition.X, (int)currentPosition.Y + spriteDimensions.Height - 1, "DeathBarrier"))
+            {
+                ReadyForNextLevel = true;
             }
 
 
@@ -214,6 +222,12 @@ namespace MonoGames_Practice_Classes.Scripts
                 
                 isDead = true;
                 gameAudio.PlaySFX(0.25f, 0);
+            }
+
+            if (currentLevel.IsWallOrPlatform((int)currentPosition.X + spriteDimensions.Width - 1, (int)currentPosition.Y + spriteDimensions.Height - 1, "WinBarrier") ||
+                currentLevel.IsWallOrPlatform((int)currentPosition.X + spriteDimensions.Width - 1, (int)currentPosition.Y, "WinBarrier"))
+            {
+                ReadyForNextLevel = true;
             }
 
             if (!currentLevel.IsWallOrPlatform((int)currentPosition.X + spriteDimensions.Width - 1, (int)currentPosition.Y + spriteDimensions.Height - 1, "Both") &&    //checks if the character is not colliding on the bottom right corner with a wall or platform AND
@@ -375,6 +389,19 @@ namespace MonoGames_Practice_Classes.Scripts
         public bool Death()
         {
            return isDead;
+        }
+
+        public bool NextLevel()
+        {
+            if (ReadyForNextLevel == true)
+            {
+                ReadyForNextLevel = false;
+                return true;
+            }
+            else
+            {
+                return false;
+            }
         }
     }
 }

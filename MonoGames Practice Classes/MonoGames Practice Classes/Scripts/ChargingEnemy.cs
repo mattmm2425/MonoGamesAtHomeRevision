@@ -25,33 +25,13 @@ namespace MonoGames_Practice_Classes.Scripts
             Speed = 3.5f;
         }
 
-        public override void Chase(Player player)
-        {
-            if (currentPosition.Y - 10 == player.GetCurrentPosition().Y)
-            { 
-            
-            }
-        }
-
-        public bool SetCharge(Player player)
-        {
-            if (currentPosition.Y + 10 > player.GetCurrentPosition().Y)
-            {
-                return CanCharge = true;
-            }
-            else
-            { 
-                return CanCharge = false;
-            }
-
-        }
 
         public bool OnSameRow(Creature creature) //checks if the character collides with another creature
         {
             if (currentPosition.Y <= creature.GetCurrentPosition().Y + creature.spriteDimensions.Height + 10 &&
                currentPosition.Y + spriteDimensions.Height + 10 >= creature.GetCurrentPosition().Y)
             {
-                if (currentPosition.X <= creature.GetCurrentPosition().X + creature.spriteDimensions.Width + 10)
+                if (currentPosition.X <= creature.GetCurrentPosition().X)
                 {
                     isFacingRight = true;
                 }
@@ -102,6 +82,10 @@ namespace MonoGames_Practice_Classes.Scripts
             else if (Walking == false && currentPosition.X < startPosition.X)
             {
                 Right(1, 1f);
+            }
+            else if (Walking == false && currentPosition == startPosition)
+            { 
+                SetAnimation(Animations.Idle);
             }
         }
 

@@ -25,6 +25,7 @@ namespace MonoGames_Practice_Classes.Scripts
             invincible = false;
             CanKnockback = false;
             KnockbackTime = 0;
+
         }
 
         public override void Draw(SpriteBatch spriteBatch)
@@ -112,6 +113,12 @@ namespace MonoGames_Practice_Classes.Scripts
             return score;
         }
 
+        public void ResetScore()
+        {
+            score = 0;
+        }
+
+
         public void AddScore(int addScore)
         {
             score += addScore;
@@ -123,7 +130,7 @@ namespace MonoGames_Practice_Classes.Scripts
             {
                 lives--;
                 isDead = false;
-                invincible = true;
+                invincible = false;
             }
         }
 
@@ -136,7 +143,6 @@ namespace MonoGames_Practice_Classes.Scripts
         {
             maxFrameIndex = 3;
         }
-
 
         public void SetKnockback(Creature creature, double DeltaTime)
         { 

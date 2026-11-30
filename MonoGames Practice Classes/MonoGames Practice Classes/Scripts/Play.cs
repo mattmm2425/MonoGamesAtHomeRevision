@@ -85,7 +85,7 @@ namespace MonoGames_Practice_Classes.Scripts
 
             chargingEnemy.LoadContent(cm, "OrcEnemySprites");
             //horizonEnemy.LoadContent(cm, "OrcEnemySprites");
-            level.LoadContent(cm, "StoneWallTexture", "platform-wood"); //loads the sprite sheet of the StoneWallTexture onto the 2D texture asset
+            level.LoadContent(cm, "StoneWallTexture", "platform-wood", "Win Screen"); //loads the sprite sheet of the StoneWallTexture onto the 2D texture asset
             foreach (Cherry cherry in cherries)
             {
                 cherry.LoadContent(cm, "BigCherry");
@@ -117,7 +117,7 @@ namespace MonoGames_Practice_Classes.Scripts
                 return E_Gamestates.Menu; //takes players back to the menu if they press the escape button
             }
 
-            if (Keyboard.GetState().IsKeyDown(Keys.Enter) && level.GetCurrentLevel() < 2) //if the player presses Enter then the game will reset the player and enemy positions, reset the players lives and reset the level
+            if (player.NextLevel() == true) //if the player presses Enter then the game will reset the player and enemy positions, reset the players lives and reset the level
             {
                 level.NextLevel();
                 resetPlayingLevel(graphics);
@@ -207,6 +207,7 @@ namespace MonoGames_Practice_Classes.Scripts
                 {
                     player.ResetLives();
                     level.ResetLevels();
+                    resetPlayingLevel(graphics);
                     return E_Gamestates.GameOver;
                 }
                 else
@@ -265,6 +266,7 @@ namespace MonoGames_Practice_Classes.Scripts
             renderTarget = new RenderTarget2D(graphics, (int)level.GetLevelSize().X, (int)level.GetLevelSize().Y);
             player.NewSpawnPoint(level.GetPlayerSpawn());
 
+            horizontalEnemies.Clear();
             enemies.Clear();
             for (int enemyCount = 0; enemyCount < level.basicEnemyCount;)
             {
@@ -282,7 +284,6 @@ namespace MonoGames_Practice_Classes.Scripts
                 enemy.ResetPosition();
             }
 
-            horizontalEnemies.Clear();
             for (int horizontalCount = 0; horizontalCount < level.horizontalEnemySpawns.Count; horizontalCount++)
             { 
                 horizontalEnemies.Add(new HorizontalEnemy(level.horizontalEnemySpawns[horizontalCount], level, new Rectangle(0, 306, 52, 72), gameAudio));
@@ -483,7 +484,7 @@ namespace MonoGames_Practice_Classes.Scripts
             {
                 for (int Front1 = 0; Front1 < 6; Front1++)
                 {
-                    sprite.Draw(foreground, new Vector2((foreground.Width * Front1 * 4) - playingPosition.X * 0.35f, 850), new Rectangle(0, 0, foreground.Width, foreground.Height), Color.White);
+                    sprite.Draw(foreground, new Vector2((foreground.Width * Front1 * 4) - playingPosition.X * 0.35f, 978), new Rectangle(0, 0, foreground.Width, foreground.Height), Color.White);
                 }
             }
             sprite.End();

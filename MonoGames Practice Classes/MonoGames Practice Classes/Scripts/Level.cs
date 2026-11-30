@@ -16,6 +16,7 @@ namespace MonoGames_Practice_Classes.Scripts
         private int currentLevel;
         private Vector2 PlayerStart;
         private Texture2D platformTexture;
+        private Texture2D levelEndTexture;
         public int basicEnemyCount = 0;
         public List<Vector2> basicEnemySpawns = new List<Vector2>();
         public List<Vector2> cherryCollectibleSpawns = new List<Vector2>();
@@ -28,10 +29,11 @@ namespace MonoGames_Practice_Classes.Scripts
 
         }
 
-        public void LoadContent(ContentManager cm, string wallFilename, string platformFilename)
+        public void LoadContent(ContentManager cm, string wallFilename, string platformFilename, string levelEndFilename)
         {
             wallTexture = cm.Load<Texture2D>(wallFilename);
             platformTexture = cm.Load<Texture2D>(platformFilename);
+            levelEndTexture = cm.Load<Texture2D>(levelEndFilename);
             textureWH = new Vector2(wallTexture.Width, wallTexture.Height);
             BuildNewLevel();
         }
@@ -60,6 +62,7 @@ namespace MonoGames_Practice_Classes.Scripts
             currentLevel ++;
             basicEnemyCount = 0;
             basicEnemySpawns.Clear();
+            horizontalEnemySpawns.Clear();
             cherryCollectibleSpawns.Clear();
             gemCollectibleSpawns.Clear();
             BuildNewLevel();
@@ -135,6 +138,11 @@ namespace MonoGames_Practice_Classes.Scripts
                     {
                         PlayerPosition(column, row);
                     }
+
+                    if (levelContent[column][row] == 'V')
+                    { 
+                        spriteBatch.Draw(levelEndTexture, new Vector2(row * textureWH.X, column * textureWH.Y), Color.White);
+                    }
                     
                     if (levelContent[column][row] == '.')
                     {
@@ -149,6 +157,11 @@ namespace MonoGames_Practice_Classes.Scripts
         {
             if (type  == "DeathBarrier" && levelContent[(int)(Y / textureWH.Y)][(int)(X / textureWH.X)] == '/') //checks to see if the player is hitting a death barrier
             { 
+                return true;
+            }
+
+            if (type == "WinBarrier" && levelContent[(int)(Y / textureWH.Y)][(int)(X / textureWH.X)] == 'V')
+            {
                 return true;
             }
 
