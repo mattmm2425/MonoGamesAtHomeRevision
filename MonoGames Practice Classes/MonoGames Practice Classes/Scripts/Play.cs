@@ -63,7 +63,7 @@ namespace MonoGames_Practice_Classes.Scripts
                 gems.Add(new Gem(level.gemCollectibleSpawns[gemCount], player, new Rectangle(0, 0, 74, 64)));
             }
 
-            chargingEnemy = new ChargingEnemy(new Vector2(1000, 960), level, new Rectangle(0, 0, 52, 72), GA);
+            chargingEnemy = new ChargingEnemy(new Vector2(920, 960), level, new Rectangle(0, 0, 52, 72), GA);
             //horizonEnemy = new HorizontalEnemy(new Vector2(800, 200), level, new Rectangle(0, 306, 52, 72), GA);
             JumpIsPressed = false;
         }
@@ -180,6 +180,25 @@ namespace MonoGames_Practice_Classes.Scripts
                 }
             }
 
+            if (chargingEnemy.CollidesWith(player) == true || player.CollidesWith(chargingEnemy) == true && player.invincible == false)
+            {
+                player.LoseLife();
+                gameAudio.PlaySFX(0.25f, 0);
+                player.SetKnockback(chargingEnemy, DeltaTime);
+                //resetPlayingLevel(graphics);
+                if (player.GetLives() <= 0)
+                {
+                    resetPlayingLevel(graphics);
+                    player.ResetLives();
+                    level.ResetLevels();
+                    return E_Gamestates.GameOver;
+                }
+                else
+                {
+                    return E_Gamestates.Play;
+                }
+            }
+
             if (player.isDead) //checks to see if the player has died
             { 
                 resetPlayingLevel(graphics);
@@ -200,6 +219,7 @@ namespace MonoGames_Practice_Classes.Scripts
             chargingEnemy.OnSameRow(player);
             chargingEnemy.Charge(player, DeltaTime);
             chargingEnemy.Run();
+            chargingEnemy.UpdateAnimation(DeltaTime);
 
             foreach (HorizontalEnemy horizontalEnemy in horizontalEnemies)
             {
@@ -385,7 +405,7 @@ namespace MonoGames_Practice_Classes.Scripts
             }
 
 
-            if (Keyboard.GetState().IsKeyDown(Keys.W))
+            if (Keyboard.GetState().IsKeyDown(Keys.Space))
             {
                 if (!JumpIsPressed)
                 {
@@ -396,12 +416,12 @@ namespace MonoGames_Practice_Classes.Scripts
                 //player.Up(speed);
             }
 
-            if (Keyboard.GetState().IsKeyUp(Keys.W))
+            if (Keyboard.GetState().IsKeyUp(Keys.Space))
             {
                 JumpIsPressed = false;
             }
 
-            if (Keyboard.GetState().IsKeyUp(Keys.D) && Keyboard.GetState().IsKeyUp(Keys.A) && Keyboard.GetState().IsKeyUp(Keys.W))
+            if (Keyboard.GetState().IsKeyUp(Keys.D) && Keyboard.GetState().IsKeyUp(Keys.A) && Keyboard.GetState().IsKeyUp(Keys.Space))
             {
                 if (player.GetIsJumping() == true)
                 {

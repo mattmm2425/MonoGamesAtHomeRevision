@@ -22,7 +22,7 @@ namespace MonoGames_Practice_Classes.Scripts
             chargingTime = 0;
             maxChargingTime = 0.8;
             Walking = false;
-            Speed = 4;
+            Speed = 3.5f;
         }
 
         public override void Chase(Player player)
