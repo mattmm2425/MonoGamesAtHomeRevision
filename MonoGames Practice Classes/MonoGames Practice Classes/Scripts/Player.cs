@@ -166,7 +166,7 @@ namespace MonoGames_Practice_Classes.Scripts
             KnockbackTime += DeltaTime;
             if (KnockbackTime <= maxTime)
             {
-                currentPosition.Y -= 5;
+                currentPosition.Y -= 12;
                 //currentPosition += KnockbackDirection / 10;
 
                 if (KnockbackDirection.X >= 0)
@@ -182,7 +182,7 @@ namespace MonoGames_Practice_Classes.Scripts
                     if (!currentLevel.IsWallOrPlatform((int)currentPosition.X, (int)currentPosition.Y, "Both") &&   //checks if the top left corner of the character is not colliding with a wall or platform AND
                         !currentLevel.IsWallOrPlatform((int)currentPosition.X, (int)currentPosition.Y + spriteDimensions.Height - 4, "Both"))   //checks if the bottom left corner of the character is not colliding with a wall or platform
                     {
-                        currentPosition.X += 10; //move character left by using speed
+                        currentPosition.X -= 10; //move character left by using speed
                     }
                 }
             }
