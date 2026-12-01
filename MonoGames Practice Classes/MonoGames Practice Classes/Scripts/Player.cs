@@ -130,7 +130,7 @@ namespace MonoGames_Practice_Classes.Scripts
             {
                 lives--;
                 isDead = false;
-                invincible = false;
+                invincible = true;
             }
         }
 
@@ -149,6 +149,7 @@ namespace MonoGames_Practice_Classes.Scripts
             //double maxTime = 0.1;
             KnockbackDirection = currentPosition - creature.GetCurrentPosition();
             CanKnockback = true;
+            //currentPosition += KnockbackDirection / 8;
             /*for (double currentTime = 0; currentTime <= maxTime; currentTime += DeltaTime)
             {
                 Console.WriteLine("current time is " + currentTime + "max Time is" + maxTime + "delta time is " + DeltaTime);
@@ -163,12 +164,29 @@ namespace MonoGames_Practice_Classes.Scripts
         {
             double maxTime = 0.3;
             KnockbackTime += DeltaTime;
-            if (KnockbackTime < maxTime)
+            if (KnockbackTime <= maxTime)
             {
-                currentPosition.Y -= 8;
-                currentPosition += KnockbackDirection / 5;
+                currentPosition.Y -= 5;
+                //currentPosition += KnockbackDirection / 10;
+
+                if (KnockbackDirection.X >= 0)
+                {
+                    if (!currentLevel.IsWallOrPlatform((int)currentPosition.X + spriteDimensions.Width - 1, (int)currentPosition.Y + spriteDimensions.Height - 4, "Both") &&    //checks if the character is not colliding on the bottom right corner with a wall or platform AND
+                        !currentLevel.IsWallOrPlatform((int)currentPosition.X + spriteDimensions.Width - 1, (int)currentPosition.Y, "Both"))    //checks if the character is not colliding on the top right corner with a wall or platform
+                    {
+                        currentPosition.X += 10; //moves character to the right by using speed
+                    }
+                }
+                else if (KnockbackDirection.X <= 0)
+                {
+                    if (!currentLevel.IsWallOrPlatform((int)currentPosition.X, (int)currentPosition.Y, "Both") &&   //checks if the top left corner of the character is not colliding with a wall or platform AND
+                        !currentLevel.IsWallOrPlatform((int)currentPosition.X, (int)currentPosition.Y + spriteDimensions.Height - 4, "Both"))   //checks if the bottom left corner of the character is not colliding with a wall or platform
+                    {
+                        currentPosition.X += 10; //move character left by using speed
+                    }
+                }
             }
-            else if (KnockbackTime > maxTime)
+            else if (KnockbackTime >= maxTime)
             {
                 CanKnockback = false;
                 KnockbackTime = 0;

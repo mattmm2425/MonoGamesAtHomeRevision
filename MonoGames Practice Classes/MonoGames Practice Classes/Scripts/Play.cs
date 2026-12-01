@@ -160,7 +160,7 @@ namespace MonoGames_Practice_Classes.Scripts
             //if the player hasn't been caught or pressed escape this code will run and the player will be able to move around the level and the enemies will chase the player
             foreach (HorizontalEnemy horizontalEnemy in horizontalEnemies)
             {
-                if (horizontalEnemy.CollidesWith(player) == true || player.CollidesWith(horizontalEnemy) == true && player.invincible == false) //if the player gets caught and they have no lives remaining then the player gets taken to the gameover screen
+                if (horizontalEnemy.CollidesWith(player) == true || player.CollidesWith(horizontalEnemy) == true) //if the player gets caught and they have no lives remaining then the player gets taken to the gameover screen
                 {
                     player.LoseLife();
                     gameAudio.PlaySFX(0.25f, 0);
@@ -180,7 +180,7 @@ namespace MonoGames_Practice_Classes.Scripts
                 }
             }
 
-            if (chargingEnemy.CollidesWith(player) == true || player.CollidesWith(chargingEnemy) == true && player.invincible == false)
+            if (chargingEnemy.CollidesWith(player) == true || player.CollidesWith(chargingEnemy) == true)
             {
                 player.LoseLife();
                 gameAudio.PlaySFX(0.25f, 0);

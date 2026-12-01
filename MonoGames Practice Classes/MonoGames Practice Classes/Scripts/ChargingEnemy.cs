@@ -16,7 +16,7 @@ namespace MonoGames_Practice_Classes.Scripts
 
         public ChargingEnemy(Vector2 startPos, Level paramCurrentLevel, Rectangle rect, Audio GA) : base(startPos, paramCurrentLevel, rect, GA)
         {
-            spriteSheet = new Vector2(302, 216);
+            spriteSheet = new Vector2(408, 0);
             maxFrameIndex = 2;
             SetAnimation(Animations.Idle);
             chargingTime = 0;
@@ -68,22 +68,26 @@ namespace MonoGames_Practice_Classes.Scripts
             {
                 if (isFacingRight == true)
                 {
+                    SetAnimation(Animations.Walk);
                     Right(1, 1f);
                 }
                 else if (!isFacingRight)
                 {
+                    SetAnimation(Animations.Walk);
                     Left(1, 1f);
                 }
             }
             else if (Walking == false && currentPosition.X > startPosition.X)
             {
+                SetAnimation(Animations.Walk);
                 Left(1, 1f);
             }
             else if (Walking == false && currentPosition.X < startPosition.X)
             {
+                SetAnimation(Animations.Walk);
                 Right(1, 1f);
             }
-            else if (Walking == false && currentPosition == startPosition)
+            else if (currentPosition == startPosition)
             { 
                 SetAnimation(Animations.Idle);
             }

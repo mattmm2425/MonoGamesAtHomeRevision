@@ -22,6 +22,7 @@ namespace MonoGames_Practice_Classes.Scripts
         public List<Vector2> cherryCollectibleSpawns = new List<Vector2>();
         public List<Vector2> gemCollectibleSpawns = new List<Vector2>();
         public List<Vector2> horizontalEnemySpawns = new List<Vector2>();
+        public List<Vector2> chargingEnemySpawns = new List<Vector2>();
         public Level()
         {
             currentLevel = 1;
@@ -63,6 +64,7 @@ namespace MonoGames_Practice_Classes.Scripts
             basicEnemyCount = 0;
             basicEnemySpawns.Clear();
             horizontalEnemySpawns.Clear();
+            chargingEnemySpawns.Clear();
             cherryCollectibleSpawns.Clear();
             gemCollectibleSpawns.Clear();
             BuildNewLevel();
@@ -106,6 +108,11 @@ namespace MonoGames_Practice_Classes.Scripts
                     {
                         horizontalEnemySpawns.Add(EnemySpawnPosition(column, row));
                     }
+
+                    if (levelContent[column][row] == '!')
+                    { 
+                        chargingEnemySpawns.Add(EnemySpawnPosition(column, row));
+                    }
                 }
             }
         }
@@ -115,6 +122,10 @@ namespace MonoGames_Practice_Classes.Scripts
             currentLevel = 1;
             basicEnemyCount = 0;
             basicEnemySpawns.Clear();
+            horizontalEnemySpawns.Clear();
+            chargingEnemySpawns.Clear();
+            cherryCollectibleSpawns.Clear();
+            gemCollectibleSpawns.Clear();
             BuildNewLevel();
         }
         
