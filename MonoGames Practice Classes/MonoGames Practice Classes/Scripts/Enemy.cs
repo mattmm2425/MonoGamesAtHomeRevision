@@ -11,8 +11,9 @@ namespace MonoGames_Practice_Classes.Scripts
 
         public Enemy(Vector2 startPos, Level paramCurrentLevel, Rectangle rect, Audio GA) : base(startPos, paramCurrentLevel, rect, GA)   //constructore for the play class to create an instance of the enemy once playing has begun.
         {
-            Speed = 1.0f;
+            Speed = 1f;
             FallSpeed = 1.0f;
+            maxFrameIndex = 2;
             e_currentAnimation = Animations.Idle;
         }
 

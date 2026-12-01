@@ -71,7 +71,9 @@ namespace MonoGames_Practice_Classes.Scripts
                 case E_Gamestates.Menu:
                     sprite.Begin();
                     menu.Draw(graphics);
-                    gameHUD.DrawString(sprite, new Vector2(graphicsManager.PreferredBackBufferWidth / 2 - 120, graphicsManager.PreferredBackBufferHeight / 2 - 200), Color.White);
+                    gameHUD.DrawString(sprite, new Vector2(graphicsManager.PreferredBackBufferWidth / 2 - 120, graphicsManager.PreferredBackBufferHeight / 2), Color.White);
+                    gameHUD.SetMessage("Foxy's Great Adventure");
+                    gameHUD.DrawString(sprite, new Vector2(graphicsManager.PreferredBackBufferWidth / 2 - 250, graphicsManager.PreferredBackBufferHeight / 4), Color.White);
                     //sprite.DrawString(gameFont, gameText, new Vector2(playing.GetScreenWH().X / 2 - 500, playing.GetScreenWH().Y / 2), Color.White);
                     sprite.End();
                     break;

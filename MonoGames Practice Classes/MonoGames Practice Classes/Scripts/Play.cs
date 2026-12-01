@@ -11,13 +11,12 @@ namespace MonoGames_Practice_Classes.Scripts
     internal class Play
     {
         Player player; //references the player script
-        HorizontalEnemy horizonEnemy;
-        ChargingEnemy chargingEnemy;
 
         Level level;
         private Texture2D enemySprite;
         List<Enemy> enemies = new List<Enemy>();
         List<HorizontalEnemy> horizontalEnemies = new List<HorizontalEnemy>();
+        List<ChargingEnemy> chargingEnemies = new List<ChargingEnemy>();
         List<Cherry> cherries = new List<Cherry>();
         List<Gem> gems = new List<Gem>();
         private Texture2D cherrySprite;
@@ -40,6 +39,7 @@ namespace MonoGames_Practice_Classes.Scripts
         {
             gameAudio = GA;
             songIsPlaying = false;
+
             level = new Level();
             player = new Player(level.GetPlayerSpawn(), 3, level, new Rectangle(0, 0, 64, 64), GA);
             for (int enemyCount = 0; enemyCount < level.basicEnemyCount;)
@@ -53,6 +53,11 @@ namespace MonoGames_Practice_Classes.Scripts
                 horizontalEnemies.Add(new HorizontalEnemy(level.horizontalEnemySpawns[horizontalEnemyCount], level, new Rectangle(0, 306, 52, 72), GA));
                 horizontalEnemies[horizontalEnemyCount].NewSpawnPoint(level.horizontalEnemySpawns[horizontalEnemyCount]);
             }
+            for (int chargingEnemyCount = 0; chargingEnemyCount < level.chargingEnemySpawns.Count; chargingEnemyCount++)
+            {
+                chargingEnemies.Add(new ChargingEnemy(level.chargingEnemySpawns[chargingEnemyCount], level, new Rectangle(0, 306, 52, 72), GA));
+                chargingEnemies[chargingEnemyCount].NewSpawnPoint(level.chargingEnemySpawns[chargingEnemyCount]);
+            }
 
             for (int cherryCount = 0; cherryCount < level.cherryCollectibleSpawns.Count; cherryCount++)
             {
@@ -63,8 +68,6 @@ namespace MonoGames_Practice_Classes.Scripts
                 gems.Add(new Gem(level.gemCollectibleSpawns[gemCount], player, new Rectangle(0, 0, 74, 64)));
             }
 
-            chargingEnemy = new ChargingEnemy(new Vector2(920, 960), level, new Rectangle(0, 0, 52, 72), GA);
-            //horizonEnemy = new HorizontalEnemy(new Vector2(800, 200), level, new Rectangle(0, 306, 52, 72), GA);
             JumpIsPressed = false;
         }
 
@@ -82,10 +85,13 @@ namespace MonoGames_Practice_Classes.Scripts
             {
                 horizontalEnemy.LoadContent(cm, "OrcEnemySprites");
             }
+            foreach (ChargingEnemy chargingEnemy in chargingEnemies)
+            {
+                chargingEnemy.LoadContent(cm, "OrcEnemySprites");
+            }
 
-            chargingEnemy.LoadContent(cm, "OrcEnemySprites");
-            //horizonEnemy.LoadContent(cm, "OrcEnemySprites");
             level.LoadContent(cm, "StoneWallTexture", "platform-wood", "Win Screen"); //loads the sprite sheet of the StoneWallTexture onto the 2D texture asset
+
             foreach (Cherry cherry in cherries)
             {
                 cherry.LoadContent(cm, "BigCherry");
@@ -140,9 +146,9 @@ namespace MonoGames_Practice_Classes.Scripts
             {
                 if (enemy.CollidesWith(player) == true || player.CollidesWith(enemy) == true && player.invincible == false) //if the player gets caught and they have no lives remaining then the player gets taken to the gameover screen
                 {
+                    player.LoseLife();
                     gameAudio.PlaySFX(0.25f, 0);
                     player.SetKnockback(enemy, DeltaTime);
-                    //player.LoseLife();
                     //resetPlayingLevel(graphics);
                     if (player.GetLives() <= 0)
                     {
@@ -180,22 +186,25 @@ namespace MonoGames_Practice_Classes.Scripts
                 }
             }
 
-            if (chargingEnemy.CollidesWith(player) == true || player.CollidesWith(chargingEnemy) == true)
+            foreach (ChargingEnemy chargingEnemy in chargingEnemies)
             {
-                player.LoseLife();
-                gameAudio.PlaySFX(0.25f, 0);
-                player.SetKnockback(chargingEnemy, DeltaTime);
-                //resetPlayingLevel(graphics);
-                if (player.GetLives() <= 0)
+                if (chargingEnemy.CollidesWith(player) == true || player.CollidesWith(chargingEnemy) == true)
                 {
-                    resetPlayingLevel(graphics);
-                    player.ResetLives();
-                    level.ResetLevels();
-                    return E_Gamestates.GameOver;
-                }
-                else
-                {
-                    return E_Gamestates.Play;
+                    player.LoseLife();
+                    gameAudio.PlaySFX(0.25f, 0);
+                    player.SetKnockback(chargingEnemy, DeltaTime);
+                    //resetPlayingLevel(graphics);
+                    if (player.GetLives() <= 0)
+                    {
+                        resetPlayingLevel(graphics);
+                        player.ResetLives();
+                        level.ResetLevels();
+                        return E_Gamestates.GameOver;
+                    }
+                    else
+                    {
+                        return E_Gamestates.Play;
+                    }
                 }
             }
 
@@ -217,10 +226,13 @@ namespace MonoGames_Practice_Classes.Scripts
             }
 
             //Console.WriteLine(chargingEnemy.chargingTime.ToString());
-            chargingEnemy.OnSameRow(player);
-            chargingEnemy.Charge(player, DeltaTime);
-            chargingEnemy.Run();
-            chargingEnemy.UpdateAnimation(DeltaTime);
+            foreach (ChargingEnemy chargingEnemy in chargingEnemies)
+            {
+                chargingEnemy.OnSameRow(player);
+                chargingEnemy.Charge(player, DeltaTime);
+                chargingEnemy.Run();
+                chargingEnemy.UpdateAnimation(DeltaTime);
+            }
 
             foreach (HorizontalEnemy horizontalEnemy in horizontalEnemies)
             {
@@ -266,8 +278,13 @@ namespace MonoGames_Practice_Classes.Scripts
             renderTarget = new RenderTarget2D(graphics, (int)level.GetLevelSize().X, (int)level.GetLevelSize().Y);
             player.NewSpawnPoint(level.GetPlayerSpawn());
 
+            player.ResetPosition();
             horizontalEnemies.Clear();
             enemies.Clear();
+            chargingEnemies.Clear();
+            gems.Clear();
+            cherries.Clear();
+
             for (int enemyCount = 0; enemyCount < level.basicEnemyCount;)
             {
                 if (level.basicEnemyCount > (enemies.Count))
@@ -291,18 +308,19 @@ namespace MonoGames_Practice_Classes.Scripts
                 horizontalEnemies[horizontalCount].NewSpawnPoint(level.horizontalEnemySpawns[horizontalCount]);
                 horizontalEnemies[horizontalCount].ResetPosition();
             }
+            for (int chargingCount = 0; chargingCount < level.chargingEnemySpawns.Count; chargingCount++)
+            { 
+                chargingEnemies.Add(new ChargingEnemy(level.chargingEnemySpawns[chargingCount], level, new Rectangle(0, 306, 52 ,72), gameAudio));
+                chargingEnemies[chargingCount].Sprite = enemySprite;
+                chargingEnemies[chargingCount].NewSpawnPoint(level.chargingEnemySpawns[chargingCount]);
+                chargingEnemies[chargingCount].ResetPosition();
+            }
 
-            //horizonEnemy.NewSpawnPoint(new Vector2(800, 200));
-            player.ResetPosition();
-
-            cherries.Clear();
             for (int cherryCount = 0; cherryCount < level.cherryCollectibleSpawns.Count; cherryCount++)
             {
                 cherries.Add(new Cherry(level.cherryCollectibleSpawns[cherryCount], player, new Rectangle(0, 0, 64, 64)));
                 cherries[cherryCount].CollectibleSprite = cherrySprite;
             }
-
-            gems.Clear();
             for (int gemCount = 0; gemCount < level.gemCollectibleSpawns.Count; gemCount++)
             {
                 gems.Add(new Gem(level.gemCollectibleSpawns[gemCount], player, new Rectangle(0, 0, 74, 64)));
@@ -448,13 +466,14 @@ namespace MonoGames_Practice_Classes.Scripts
             graphicsDevice.SetRenderTarget(renderTarget);
             graphicsDevice.Clear(Color.CornflowerBlue);
             sprite.Begin();
-            for (int Back1 = 0; Back1 < 2; Back1++)
+            for (int Back1 = 0; Back1 < 5; Back1++)
             {
-                sprite.Draw(background, new Vector2((background.Width * Back1) + playingPosition.X * 0.1f, 0), new Rectangle(0, 0, background.Width, background.Height), Color.White);
+                sprite.Draw(background, new Vector2((background.Width * Back1) + playingPosition.X * 0.1f - 200, 0), new Rectangle(0, 0, background.Width, background.Height), Color.White);
             }
-            for (int Back2 = 0; Back2 < 25; Back2++)
+            for (int Back2 = 0; Back2 < 35; Back2++)
             {
-                sprite.Draw(background2, new Vector2((background2.Width * Back2) + playingPosition.X * 0.25f, GetLevelWH().Y - 350), new Rectangle(0, 0, background2.Width, background2.Height), Color.White);
+                sprite.Draw(background2, new Vector2((background2.Width * Back2) + playingPosition.X * 0.25f - 300, GetLevelWH().Y - 380), new Rectangle(0, 0, background2.Width, background2.Height), Color.White);
+                sprite.Draw(background2, new Vector2((background2.Width * Back2) + playingPosition.X * 0.25f - 364, GetLevelWH().Y - 330), new Rectangle(0, 0, background2.Width, background2.Height), Color.White);
             }
             level.Draw(sprite);
             player.Draw(sprite);  //creates a rectangle on the spritesheet that will be placed on given coordinates and outputs whatever sprite is there. 0,0 is the top left corner of the sprite sheet
@@ -466,7 +485,10 @@ namespace MonoGames_Practice_Classes.Scripts
             { 
                 horizontalEnemy.Draw(sprite);
             }
-            chargingEnemy.Draw(sprite);
+            foreach (ChargingEnemy chargingEnemy in chargingEnemies)
+            {
+                chargingEnemy.Draw(sprite);
+            }
 
             //horizonEnemy.Draw(sprite);
 

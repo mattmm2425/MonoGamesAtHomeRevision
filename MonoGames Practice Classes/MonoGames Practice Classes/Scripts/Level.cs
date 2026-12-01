@@ -85,7 +85,6 @@ namespace MonoGames_Practice_Classes.Scripts
                     if (levelContent[column][row] == 'P')
                     {
                         PlayerPosition(column, row);
-
                     }
 
                     if (levelContent[column][row] == 'E')
@@ -111,7 +110,7 @@ namespace MonoGames_Practice_Classes.Scripts
 
                     if (levelContent[column][row] == '!')
                     { 
-                        chargingEnemySpawns.Add(EnemySpawnPosition(column, row));
+                        chargingEnemySpawns.Add(EnemySpawnPosition(column, row) + new Vector2(12,56));
                     }
                 }
             }
