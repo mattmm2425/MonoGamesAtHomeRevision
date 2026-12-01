@@ -1,4 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Media;
@@ -10,6 +11,7 @@ namespace MonoGames_Practice_Classes.Scripts
         Vector2 screenWH;
         Player player;
 
+        private Texture2D ButtonSprite;
         private Audio gameAudio;
         private bool songIsPlaying;
 
@@ -20,6 +22,11 @@ namespace MonoGames_Practice_Classes.Scripts
             screenWH = dimensions; //used to know how large the screen is and will be used to detect if the mouse cursor is within these dimensions
         }
 
+        public void LoadContent(ContentManager cm)
+        {
+            ButtonSprite = cm.Load<Texture2D>("Button_Dark");
+        }
+
         public E_Gamestates Update(Game1 game)
         {
             if (!songIsPlaying)
@@ -28,7 +35,7 @@ namespace MonoGames_Practice_Classes.Scripts
                 songIsPlaying = true;
             }
 
-            if (Mouse.GetState().X >= 0 && Mouse.GetState().X <= screenWH.X - 1 && Mouse.GetState().Y >= 0 && Mouse.GetState().Y <= screenWH.Y - 1 && Mouse.GetState().LeftButton == ButtonState.Pressed)
+            if (Mouse.GetState().X >= 647 && Mouse.GetState().X <= 962 && Mouse.GetState().Y >= 492 && Mouse.GetState().Y <= 572 && Mouse.GetState().LeftButton == ButtonState.Pressed)
             {
                 songIsPlaying = false;
                 if (MediaPlayer.State == MediaState.Playing)
@@ -48,9 +55,10 @@ namespace MonoGames_Practice_Classes.Scripts
 
         }
 
-        public void Draw(GraphicsDevice graphics)
+        public void Draw(GraphicsDevice graphics, SpriteBatch sprite)
         {
             graphics.Clear(Color.Crimson); //draws background of the menu screen
+            sprite.Draw(ButtonSprite, new Rectangle(647, 492, 369, 94), Color.White);
         }
     }
 }

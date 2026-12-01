@@ -27,6 +27,7 @@ namespace MonoGames_Practice_Classes.Scripts
 
         private Audio gameAudio;
         private ContentManager cm;
+        Player player;
 
         public SceneManager(ContentManager contentManager)
         {
@@ -52,10 +53,11 @@ namespace MonoGames_Practice_Classes.Scripts
                     break;
                 case E_Gamestates.Play:
                     SwitchState(playing.Update(deltaTime, graphicsDevice, graphicsManager));
+                    player = playing.player;
                     break;
                 case E_Gamestates.GameOver:
                     SwitchState(gameEnd.Update(deltaTime));
-                    gameHUD.SetMessage("GameOver");
+                    gameHUD.SetMessage("Game Over");
                     break;
                 default: break;
             }
@@ -70,7 +72,7 @@ namespace MonoGames_Practice_Classes.Scripts
 
                 case E_Gamestates.Menu:
                     sprite.Begin();
-                    menu.Draw(graphics);
+                    menu.Draw(graphics, sprite);
                     gameHUD.DrawString(sprite, new Vector2(graphicsManager.PreferredBackBufferWidth / 2 - 120, graphicsManager.PreferredBackBufferHeight / 2), Color.White);
                     gameHUD.SetMessage("Foxy's Great Adventure");
                     gameHUD.DrawString(sprite, new Vector2(graphicsManager.PreferredBackBufferWidth / 2 - 250, graphicsManager.PreferredBackBufferHeight / 4), Color.White);
@@ -86,6 +88,8 @@ namespace MonoGames_Practice_Classes.Scripts
                 case E_Gamestates.GameOver:
                     sprite.Begin();
                     gameEnd.Draw(graphics);
+                    gameHUD.DrawString(sprite, new Vector2(graphicsManager.PreferredBackBufferWidth / 2 - 120, graphicsManager.PreferredBackBufferHeight / 4), Color.Black);
+                    gameHUD.SetMessage("Score: " + player.GetScore());
                     gameHUD.DrawString(sprite, new Vector2(graphicsManager.PreferredBackBufferWidth / 2 - 120, graphicsManager.PreferredBackBufferHeight / 2), Color.Black);
                     //sprite.DrawString(gameFont, gameText, new Vector2(playing.GetScreenWH().X / 2 - 500, playing.GetScreenWH().Y / 2), Color.Black);
                     sprite.End();
@@ -105,6 +109,7 @@ namespace MonoGames_Practice_Classes.Scripts
 
         public void LoadContent(GraphicsDeviceManager graphics, GraphicsDevice graphicsDevice)
         {
+            menu.LoadContent(cm);
             playing.LoadContent(cm, graphics, graphicsDevice);
             gameHUD.LoadContent(cm);
             //graphics.PreferredBackBufferWidth = (int)playing.GetLevelWH().X;

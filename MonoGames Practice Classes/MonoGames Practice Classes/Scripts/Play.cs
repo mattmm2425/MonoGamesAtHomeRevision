@@ -10,7 +10,7 @@ namespace MonoGames_Practice_Classes.Scripts
 {
     internal class Play
     {
-        Player player; //references the player script
+        public Player player; //references the player script
 
         Level level;
         private Texture2D enemySprite;
@@ -123,18 +123,18 @@ namespace MonoGames_Practice_Classes.Scripts
                 return E_Gamestates.Menu; //takes players back to the menu if they press the escape button
             }
 
-            if (player.NextLevel() == true) //if the player presses Enter then the game will reset the player and enemy positions, reset the players lives and reset the level
+            if (player.NextLevel() == true && level.GetCurrentLevel() < 3) //if the player presses Enter then the game will reset the player and enemy positions, reset the players lives and reset the level
             {
                 level.NextLevel();
                 resetPlayingLevel(graphics);
                 return E_Gamestates.Play;
             }
 
-            if (Keyboard.GetState().IsKeyDown(Keys.P) && level.GetCurrentLevel() > 1) //if the player presses P then the game will reset the player and enemy positions, reset the players lives and reset the level
+            if (player.NextLevel() == true && level.GetCurrentLevel() >= 2) //if the player presses P then the game will reset the player and enemy positions, reset the players lives and reset the level
             {
                 level.ResetLevels();
                 resetPlayingLevel(graphics);
-                return E_Gamestates.Play;
+                return E_Gamestates.GameOver;
             }
 
             if (player.CanKnockback == true)
