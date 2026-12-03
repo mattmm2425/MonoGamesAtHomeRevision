@@ -86,12 +86,30 @@ namespace MonoGames_Practice_Classes.Scripts
         public override void Down(float speed)
         {
             maxFrameIndex = 0;
+            if (currentLevel.IsWallOrPlatform((int)currentPosition.X, (int)currentPosition.Y + (spriteDimensions.Height - 1), "DeathBarrier") ||
+                currentLevel.IsWallOrPlatform((int)currentPosition.X + (spriteDimensions.Width - 1), (int)currentPosition.Y + (spriteDimensions.Height - 1), "DeathBarrier"))
+            {
+                LoseLife();
+                ResetPosition();
+                gameAudio.PlaySFX(0.25f, 0);
+                invincible = false;
+            }
+
             base.Down(speed);
         }
 
         public override void Left(int AudioIndex, float volume)  //overriding left movement function and changing the speed of the player
         {
             maxFrameIndex = 5;
+            if (currentLevel.IsWallOrPlatform((int)currentPosition.X, (int)currentPosition.Y, "DeathBarrier") &&
+                currentLevel.IsWallOrPlatform((int)currentPosition.X, (int)currentPosition.Y + spriteDimensions.Height - 1, "DeathBarrier"))
+            {
+                LoseLife();
+                ResetPosition();
+                gameAudio.PlaySFX(0.25f, 0);
+                invincible = false;
+            }
+
             base.Left(AudioIndex, volume);
             isFacingRight = false;
         }
@@ -99,6 +117,14 @@ namespace MonoGames_Practice_Classes.Scripts
         public override void Right(int AudioIndex, float volume) //overriding right movement function and changing the speed of the player
         {
             maxFrameIndex = 5;
+            if (currentLevel.IsWallOrPlatform((int)currentPosition.X + spriteDimensions.Width - 1, (int)currentPosition.Y + spriteDimensions.Height - 1, "DeathBarrier") ||
+                currentLevel.IsWallOrPlatform((int)currentPosition.X + spriteDimensions.Width - 1, (int)currentPosition.Y, "DeathBarrier"))
+            {
+                LoseLife();
+                ResetPosition();
+                gameAudio.PlaySFX(0.25f, 0);
+                invincible = false;
+            }
             base.Right(AudioIndex, volume);
             isFacingRight = true;
         }
@@ -171,16 +197,16 @@ namespace MonoGames_Practice_Classes.Scripts
 
                 if (KnockbackDirection.X >= 0)
                 {
-                    if (!currentLevel.IsWallOrPlatform((int)currentPosition.X + spriteDimensions.Width - 1, (int)currentPosition.Y + spriteDimensions.Height - 4, "Both") &&    //checks if the character is not colliding on the bottom right corner with a wall or platform AND
-                        !currentLevel.IsWallOrPlatform((int)currentPosition.X + spriteDimensions.Width - 1, (int)currentPosition.Y, "Both"))    //checks if the character is not colliding on the top right corner with a wall or platform
+                    if (!currentLevel.IsWallOrPlatform((int)currentPosition.X + spriteDimensions.Width + 8, (int)currentPosition.Y + spriteDimensions.Height - 4, "Both") &&    //checks if the character is not colliding on the bottom right corner with a wall or platform AND
+                        !currentLevel.IsWallOrPlatform((int)currentPosition.X + spriteDimensions.Width + 8, (int)currentPosition.Y, "Both"))    //checks if the character is not colliding on the top right corner with a wall or platform
                     {
                         currentPosition.X += 10; //moves character to the right by using speed
                     }
                 }
                 else if (KnockbackDirection.X <= 0)
                 {
-                    if (!currentLevel.IsWallOrPlatform((int)currentPosition.X, (int)currentPosition.Y, "Both") &&   //checks if the top left corner of the character is not colliding with a wall or platform AND
-                        !currentLevel.IsWallOrPlatform((int)currentPosition.X, (int)currentPosition.Y + spriteDimensions.Height - 4, "Both"))   //checks if the bottom left corner of the character is not colliding with a wall or platform
+                    if (!currentLevel.IsWallOrPlatform((int)currentPosition.X - 8, (int)currentPosition.Y, "Both") &&   //checks if the top left corner of the character is not colliding with a wall or platform AND
+                        !currentLevel.IsWallOrPlatform((int)currentPosition.X - 8, (int)currentPosition.Y + spriteDimensions.Height - 4, "Both"))   //checks if the bottom left corner of the character is not colliding with a wall or platform
                     {
                         currentPosition.X -= 10; //move character left by using speed
                     }
