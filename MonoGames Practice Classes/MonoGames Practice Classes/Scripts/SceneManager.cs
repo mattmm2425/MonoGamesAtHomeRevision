@@ -48,7 +48,7 @@ namespace MonoGames_Practice_Classes.Scripts
             switch (e_scene)
             {
                 case E_Gamestates.Menu:
-                    SwitchState(menu.Update(game));
+                    SwitchState(menu.Update());
                     gameHUD.SetMessage("Start Game");
                     break;
                 case E_Gamestates.Play:

@@ -9,7 +9,6 @@ namespace MonoGames_Practice_Classes.Scripts
     internal class Menu
     {
         Vector2 screenWH;
-        Player player;
 
         private Texture2D ButtonSprite;
         private Audio gameAudio;
@@ -27,7 +26,7 @@ namespace MonoGames_Practice_Classes.Scripts
             ButtonSprite = cm.Load<Texture2D>("Button_Dark");
         }
 
-        public E_Gamestates Update(Game1 game)
+        public E_Gamestates Update()
         {
             if (!songIsPlaying)
             { 
